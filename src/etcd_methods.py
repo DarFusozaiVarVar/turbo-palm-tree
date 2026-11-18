@@ -14,38 +14,49 @@ from dotenv import dotenv_values
 from etcd.api.etcdserverpb import rpc_pb2, rpc_pb2_grpc
 
 class ETCD_CLUSTER:
-    logger = logging.getLogger(name=__name__)
+    logger = logging.getLogger(__name__)
+
     def __init__(self, cluster):
         base_dir = os.path.dirname(os.path.abspath(__file__))
         dotenv_path = os.path.join(base_dir, ".env.secrets")
         config = dotenv_values(dotenv_path)
-        self.LOG_PATH = config["LOG_PATH"]
-        self.CONFIG_PATH = config["CONFIG_PATH"]
-        self.ETCD_NODES = cluster
-        logging.basicConfig(
-        level=logging.INFO,
-        format="%(asctime)s [%(name)s] %(levelname)s: %(message)s",
-        handlers=[logging.StreamHandler(), logging.FileHandler(self.LOG_PATH)],
-        )
+
+        log_path = config.get("LOG_PATH")
+        if not log_path:
+            raise RuntimeError(f"LOG_PATH is not set in {dotenv_path}")
+        if not os.path.isabs(log_path):
+            log_path = os.path.join(base_dir, log_path)
+        os.makedirs(os.path.dirname(log_path), exist_ok=True)
+
+        self.LOG_PATH = log_path
+        self.CONFIG_PATH = config.get("CONFIG_PATH")
+        self.ETCD_NODES = list(cluster)
+
+        if not self.logger.handlers:
+            handler = logging.FileHandler(log_path, encoding="utf-8")
+            handler.setFormatter(logging.Formatter(
+                "%(asctime)s [%(name)s] %(levelname)s: %(message)s"
+            ))
+            self.logger.addHandler(handler)
 
     @property
     def LOG_PATH(self):
-        return self.LOG_PATH
+        return self._LOG_PATH
     @LOG_PATH.setter
     def LOG_PATH(self, value):
-        self.LOG_PATH = value
+        self._LOG_PATH = value
     @property
     def CONFIG_PATH(self):
-        return self.CONFIG_PATH
+        return self._CONFIG_PATH
     @CONFIG_PATH.setter
     def CONFIG_PATH(self, value):
-        self.CONFIG_PATH = value
+        self._CONFIG_PATH = value
     @property
     def ETCD_NODES(self):
-        return self.ETCD_NODES
+        return self._ETCD_NODES
     @ETCD_NODES.setter
     def ETCD_NODES(self, value):
-        self.ETCD_NODES = value
+        self._ETCD_NODES = value
 
     def etcd_member_list(self) -> dict:
         last_error = None
@@ -134,4 +145,14 @@ class ETCD_CLUSTER:
 
    
 # if __name__ == "__main__":
-#     print(0)
+#     cluster = [
+#     "localhost:12371",
+#     "localhost:12372",
+#     "localhost:12373",
+#     ]   
+#     etcd_cluster = ETCD_CLUSTER(cluster)
+#     try:
+#         comp_response = etcd_cluster.etcd_member_list_active()
+#         print(comp_response)
+#     except Exception as e:
+#         print("Johnny we f**d up!")

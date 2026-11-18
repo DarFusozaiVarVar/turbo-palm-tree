@@ -207,11 +207,16 @@ async def create_post(post_data: str):
 
 import etcd_methods
 
-cluster = [
-    "http://localhost:12371",
-    "http://localhost:12372",
-    "http://localhost:12373",
-]   
+# cluster = [
+#     "etcd-1:2379",
+#     "etcd-2:2379",
+#     "etcd-3:2379",
+# ]   
+
+raw = os.environ.get("ETCD_ENDPOINTS") or config.get(
+    "ETCD_ENDPOINTS", "localhost:12371,localhost:12372,localhost:12373"
+)
+cluster = [e.strip() for e in raw.split(",") if e.strip()]
 etcd_cluster = etcd_methods.ETCD_CLUSTER(cluster)
 
 @app.get("/activeNodes")

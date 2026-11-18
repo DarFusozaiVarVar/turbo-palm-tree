@@ -32,3 +32,6 @@ docker compose up -d --force-recreate
 
 # grpc interfaces with custom package path
 poetry run python -m grpc_tools.protoc "-Igrpc/custom/path=$((Get-Location).Path)/../protos" --python_out=. --grpc_python_out=. "$((Get-Location).Path)/../protos/route_guide.proto"
+
+# replication of etcd node death
+docker compose kill etcd-1
