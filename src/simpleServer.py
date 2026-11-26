@@ -183,7 +183,7 @@ async def testUsers(session: AsyncSession = Depends(get_async_session)):
 @app.post("/addUserInfo")
 async def addUserTest(session: AsyncSession = Depends(get_async_session)):
     try:
-        new_user = User(name="Вова", email="A@a.com")
+        new_user = User(name="Вова", email="A@a.com") 
         session.add(new_user)
         await session.commit()
         await session.refresh(new_user)
@@ -219,6 +219,15 @@ raw = os.environ.get("ETCD_ENDPOINTS") or config.get(
 cluster = [e.strip() for e in raw.split(",") if e.strip()]
 etcd_cluster = etcd_methods.ETCD_CLUSTER(cluster)
 
+@app.get("/nodes")
+async def etcd_nodes():
+    try:
+        json_comp_response = JSONResponse(etcd_cluster.etcd_member_list())
+        return json_comp_response
+    except Exception as e:
+        logger.warning(f"Ошибка: {e}", exc_info=True)
+        raise HTTPException(status_code=503, detail=str(e))
+
 @app.get("/activeNodes")
 async def etcd_active_notes():
     try:
@@ -227,7 +236,6 @@ async def etcd_active_notes():
     except Exception as e:
         logger.warning(f"Ошибка: {e}", exc_info=True)
         raise HTTPException(status_code=503, detail=str(e))
-
 
 # if __name__ == "__main__":
 #     import uvicorn

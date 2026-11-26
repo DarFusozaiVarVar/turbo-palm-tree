@@ -28,6 +28,7 @@ Username:             admin
 Password:             [Ваш_пароль]
 
 # Docker with recreate
+docker compose build --no-cache http-server-1 http-server-2 
 docker compose up -d --force-recreate
 
 # grpc interfaces with custom package path
@@ -35,3 +36,5 @@ poetry run python -m grpc_tools.protoc "-Igrpc/custom/path=$((Get-Location).Path
 
 # replication of etcd node death
 docker compose kill etcd-1
+or 
+docker compose down etcd-1

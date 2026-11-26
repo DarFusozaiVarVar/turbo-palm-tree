@@ -119,29 +119,29 @@ class ETCD_CLUSTER:
             "active_nodes": active,
         }
 
-    # def etcd_member_add(self, peer_url: str) -> dict:
-    #     last_error = None
-    #     for endpoint in self.ETCD_NODES:
-    #         try:
-    #             channel = grpc.insecure_channel(endpoint)
-    #             cluster = rpc_pb2_grpc.ClusterStub(channel)
-    #             try:
-    #                 req = rpc_pb2.MemberAddRequest()
-    #                 req.peerURLs.extend([peer_url])
-    #                 req.isLearner = True
-    #                 resp = cluster.MemberAdd(req, timeout=2)
-    #                 return {
-    #                     "id": resp.member.ID,
-    #                     "name": resp.member.name,
-    #                     "peer_urls": list(resp.member.peerURLs),
-    #                 }
-    #             finally:
-    #                 channel.close()
-    #         except grpc.RpcError as e:
-    #             last_error = e
-    #             logger.warning(f"MemberAdd через {endpoint} не удался: {e.details()}")
-    #             continue
-    #     raise last_error
+    def etcd_member_add(self, peer_url: str) -> dict:
+        last_error = None
+        for endpoint in self.ETCD_NODES:
+            try:
+                channel = grpc.insecure_channel(endpoint)
+                cluster = rpc_pb2_grpc.ClusterStub(channel)
+                try:
+                    req = rpc_pb2.MemberAddRequest()
+                    req.peerURLs.extend([peer_url])
+                    req.isLearner = True
+                    resp = cluster.MemberAdd(req, timeout=2)
+                    return {
+                        "id": resp.member.ID,
+                        "name": resp.member.name,
+                        "peer_urls": list(resp.member.peerURLs),
+                    }
+                finally:
+                    channel.close()
+            except grpc.RpcError as e:
+                last_error = e
+                self.logger.warning(f"MemberAdd через {endpoint} не удался: {e.details()}")
+                continue
+        raise last_error
 
    
 # if __name__ == "__main__":
