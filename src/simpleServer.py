@@ -1,6 +1,9 @@
+import asyncio
 import json
 import logging
 import os
+import socket
+from contextlib import asynccontextmanager
 from datetime import datetime
 from pathlib import Path
 from urllib.parse import quote_plus
@@ -73,7 +76,17 @@ try:
 except Exception as e:
     logger.critical(f"Ошибка инициализации Jinja2: {e}", exc_info=True)
 
-app = FastAPI()
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # Инициализирующая процедура: регистрируем экземпляр приложения в etcd.
+    await register_instance_on_startup()
+    try:
+        yield
+    finally:
+        await deregister_instance_on_shutdown()
+
+
+app = FastAPI(lifespan=lifespan)
 
 try:
     app.mount("/css", StaticFiles(directory="css"), name="css")
@@ -219,14 +232,93 @@ raw = os.environ.get("ETCD_ENDPOINTS") or config.get(
 cluster = [e.strip() for e in raw.split(",") if e.strip()]
 etcd_cluster = etcd_methods.ETCD_CLUSTER(cluster)
 
+# Имя и адрес текущего экземпляра приложения. В Docker по умолчанию
+# используется hostname контейнера, поэтому каждый новый экземпляр уникален.
+INSTANCE_NAME = os.environ.get("APP_INSTANCE_NAME") or socket.gethostname()
+INSTANCE_ADDRESS = os.environ.get("APP_INSTANCE_ADDRESS") or f"http://{INSTANCE_NAME}:8000"
+
+
+async def register_instance_on_startup():
+    metadata = {
+        "service": "http-server",
+        "pid": os.getpid(),
+    }
+    for attempt in range(1, 11):
+        try:
+            registered = await asyncio.to_thread(
+                etcd_cluster.etcd_instance_register,
+                INSTANCE_NAME,
+                INSTANCE_ADDRESS,
+                metadata,
+            )
+            logger.info(f"Экземпляр приложения зарегистрирован в etcd: {registered}")
+            return
+        except Exception as e:
+            logger.warning(
+                f"Не удалось зарегистрировать экземпляр в etcd "
+                f"(попытка {attempt}/10): {e}"
+            )
+            await asyncio.sleep(2)
+
+    logger.error("Регистрация экземпляра приложения в etcd не удалась")
+
+
+async def deregister_instance_on_shutdown():
+    try:
+        await asyncio.to_thread(etcd_cluster.etcd_instance_deregister, INSTANCE_NAME)
+        logger.info(f"Экземпляр приложения {INSTANCE_NAME} удалён из etcd")
+    except Exception as e:
+        logger.warning(f"Не удалось удалить экземпляр приложения из etcd: {e}")
+
+
 @app.get("/nodes")
 async def etcd_nodes():
     try:
-        json_comp_response = JSONResponse(etcd_cluster.etcd_member_list())
-        return json_comp_response
+        nodes = etcd_cluster.etcd_member_list()
+        try:
+            nodes.update(etcd_cluster.etcd_instance_list())
+        except Exception as e:
+            # Список участников etcd доступен, даже если реестр приложений недоступен.
+            logger.warning(f"Не удалось получить список экземпляров приложения: {e}")
+            nodes.update({
+                "instances_count": 0,
+                "instances": [],
+                "instances_error": str(e),
+            })
+        return JSONResponse(nodes)
     except Exception as e:
         logger.warning(f"Ошибка: {e}", exc_info=True)
         raise HTTPException(status_code=503, detail=str(e))
+
+
+@app.get("/instances")
+async def app_instances():
+    try:
+        return JSONResponse(etcd_cluster.etcd_instance_list())
+    except Exception as e:
+        logger.warning(f"Ошибка: {e}", exc_info=True)
+        raise HTTPException(status_code=503, detail=str(e))
+
+
+@app.post("/addNode")
+async def etcd_add_node(peer_url: str, is_learner: bool = True):
+    if not peer_url.startswith(("http://", "https://")):
+        raise HTTPException(
+            status_code=400,
+            detail="peer_url должен начинаться с http:// или https://",
+        )
+
+    try:
+        added_node = etcd_cluster.etcd_member_add(
+            peer_url,
+            is_learner=is_learner,
+        )
+        logger.info(f"В кластер etcd добавлен узел: {added_node}")
+        return JSONResponse(added_node)
+    except Exception as e:
+        logger.warning(f"Ошибка: {e}", exc_info=True)
+        raise HTTPException(status_code=503, detail=str(e))
+
 
 @app.get("/activeNodes")
 async def etcd_active_notes():

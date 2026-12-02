@@ -6,12 +6,26 @@ import os
 import re
 import urllib.request
 import urllib.error
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import urlparse
 
 import grpc
 from dotenv import dotenv_values
 from etcd.api.etcdserverpb import rpc_pb2, rpc_pb2_grpc
+
+APP_INSTANCES_PREFIX = "/services/blogapp/instances/"
+
+
+def _prefix_range_end(prefix: str) -> bytes:
+    """Возвращает конец диапазона для выборки всех ключей с заданным префиксом."""
+    end = bytearray(prefix.encode("utf-8"))
+    for i in range(len(end) - 1, -1, -1):
+        if end[i] < 0xFF:
+            end[i] += 1
+            return bytes(end[: i + 1])
+    return b"\x00"
+
 
 class ETCD_CLUSTER:
     logger = logging.getLogger(__name__)
@@ -89,8 +103,21 @@ class ETCD_CLUSTER:
 
     def etcd_member_list_active(self):
         members = self.etcd_member_list()["members"]
+
+        # Probe every registered member by its client URL. Iterating only the
+        # static ETCD_NODES hides dynamically added nodes (e.g. etcd-node).
+        endpoints = []
+        for member in members:
+            for client_url in member["client_urls"]:
+                parsed = urlparse(client_url)
+                if not parsed.hostname or not parsed.port:
+                    continue
+                endpoint = f"{parsed.hostname}:{parsed.port}"
+                if endpoint not in endpoints:
+                    endpoints.append(endpoint)
+
         active = []
-        for endpoint in self.ETCD_NODES:
+        for endpoint in endpoints:
             try:
                 channel = grpc.insecure_channel(endpoint)
                 try:
@@ -119,7 +146,7 @@ class ETCD_CLUSTER:
             "active_nodes": active,
         }
 
-    def etcd_member_add(self, peer_url: str) -> dict:
+    def etcd_member_add(self, peer_url: str, is_learner: bool = True) -> dict:
         last_error = None
         for endpoint in self.ETCD_NODES:
             try:
@@ -128,12 +155,13 @@ class ETCD_CLUSTER:
                 try:
                     req = rpc_pb2.MemberAddRequest()
                     req.peerURLs.extend([peer_url])
-                    req.isLearner = True
+                    req.isLearner = is_learner
                     resp = cluster.MemberAdd(req, timeout=2)
                     return {
                         "id": resp.member.ID,
                         "name": resp.member.name,
                         "peer_urls": list(resp.member.peerURLs),
+                        "is_learner": resp.member.isLearner,
                     }
                 finally:
                     channel.close()
@@ -142,6 +170,100 @@ class ETCD_CLUSTER:
                 self.logger.warning(f"MemberAdd через {endpoint} не удался: {e.details()}")
                 continue
         raise last_error
+
+    def etcd_put(self, key: str, value: dict) -> dict:
+        """Записывает JSON-значение по ключу в etcd."""
+        last_error = None
+        for endpoint in self.ETCD_NODES:
+            try:
+                channel = grpc.insecure_channel(endpoint)
+                kv = rpc_pb2_grpc.KVStub(channel)
+                try:
+                    req = rpc_pb2.PutRequest(
+                        key=key.encode("utf-8"),
+                        value=json.dumps(value, ensure_ascii=False).encode("utf-8"),
+                    )
+                    resp = kv.Put(req, timeout=2)
+                    return {"key": key, "revision": resp.header.revision}
+                finally:
+                    channel.close()
+            except grpc.RpcError as e:
+                last_error = e
+                self.logger.warning(f"Put через {endpoint} не удался: {e.details()}")
+                continue
+        raise last_error
+
+    def etcd_get_prefix(self, prefix: str) -> list:
+        """Возвращает все JSON-значения, ключи которых начинаются с prefix."""
+        last_error = None
+        for endpoint in self.ETCD_NODES:
+            try:
+                channel = grpc.insecure_channel(endpoint)
+                kv = rpc_pb2_grpc.KVStub(channel)
+                try:
+                    req = rpc_pb2.RangeRequest(
+                        key=prefix.encode("utf-8"),
+                        range_end=_prefix_range_end(prefix),
+                    )
+                    resp = kv.Range(req, timeout=2)
+                    values = []
+                    for item in resp.kvs:
+                        try:
+                            values.append(json.loads(item.value.decode("utf-8")))
+                        except (UnicodeDecodeError, json.JSONDecodeError):
+                            self.logger.warning(
+                                f"Пропущено некорректное значение ключа {item.key!r}"
+                            )
+                    return values
+                finally:
+                    channel.close()
+            except grpc.RpcError as e:
+                last_error = e
+                self.logger.warning(f"Range через {endpoint} не удался: {e.details()}")
+                continue
+        raise last_error
+
+    def etcd_delete(self, key: str) -> dict:
+        """Удаляет ключ из etcd."""
+        last_error = None
+        for endpoint in self.ETCD_NODES:
+            try:
+                channel = grpc.insecure_channel(endpoint)
+                kv = rpc_pb2_grpc.KVStub(channel)
+                try:
+                    req = rpc_pb2.DeleteRangeRequest(key=key.encode("utf-8"))
+                    resp = kv.DeleteRange(req, timeout=2)
+                    return {"key": key, "deleted": resp.deleted}
+                finally:
+                    channel.close()
+            except grpc.RpcError as e:
+                last_error = e
+                self.logger.warning(f"DeleteRange через {endpoint} не удался: {e.details()}")
+                continue
+        raise last_error
+
+    def etcd_instance_register(self, name: str, address: str, metadata: dict | None = None) -> dict:
+        """Регистрирует экземпляр приложения в etcd."""
+        instance = {
+            "name": name,
+            "address": address,
+            "started_at": datetime.now(timezone.utc).isoformat(),
+            "metadata": metadata or {},
+        }
+        self.etcd_put(f"{APP_INSTANCES_PREFIX}{name}", instance)
+        return instance
+
+    def etcd_instance_list(self) -> dict:
+        """Возвращает список зарегистрированных экземпляров приложения."""
+        instances = self.etcd_get_prefix(APP_INSTANCES_PREFIX)
+        return {
+            "instances_count": len(instances),
+            "instances": instances,
+        }
+
+    def etcd_instance_deregister(self, name: str) -> dict:
+        """Удаляет экземпляр приложения из etcd."""
+        return self.etcd_delete(f"{APP_INSTANCES_PREFIX}{name}")
 
    
 # if __name__ == "__main__":

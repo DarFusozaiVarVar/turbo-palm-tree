@@ -27,10 +27,14 @@ services:
       PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: 'False'
   http-server-1:
     build: ./src
+    restart: unless-stopped
     environment:
       ETCD_ENDPOINTS: etcd-1:2379,etcd-2:2379,etcd-3:2379
     depends_on: 
       - database
+      - etcd-1
+      - etcd-2
+      - etcd-3
     healthcheck:
       test: ["CMD-SHELL", "python3 -c 'import urllib.request; urllib.request.urlopen(\"http://localhost:8000\")'"]
       interval: 5s
@@ -39,10 +43,14 @@ services:
       
   http-server-2:
     build: ./src
+    restart: unless-stopped
     environment:
       ETCD_ENDPOINTS: etcd-1:2379,etcd-2:2379,etcd-3:2379
     depends_on: 
       - database
+      - etcd-1
+      - etcd-2
+      - etcd-3
     healthcheck:
       test: ["CMD-SHELL", "python3 -c 'import urllib.request; urllib.request.urlopen(\"http://localhost:8000\")'"]
       interval: 5s
@@ -63,6 +71,7 @@ services:
         condition: service_healthy
   etcd-1:
     image: quay.io/coreos/etcd:v3.7.1
+    restart: unless-stopped
     volumes:
       - etcd1_data:/etcd-data
     ports:
@@ -77,7 +86,7 @@ services:
       - --listen-peer-urls
       - http://0.0.0.0:2380
       - --advertise-client-urls
-      - http://localhost:12371
+      - http://etcd-1:2379
       - --listen-client-urls
       - http://0.0.0.0:2379
       - --initial-cluster
@@ -86,6 +95,7 @@ services:
       - new
   etcd-2:
     image: quay.io/coreos/etcd:v3.7.1
+    restart: unless-stopped
     volumes:
       - etcd2_data:/etcd-data
     ports:
@@ -100,7 +110,7 @@ services:
       - --listen-peer-urls
       - http://0.0.0.0:2380
       - --advertise-client-urls
-      - http://localhost:12372
+      - http://etcd-2:2379
       - --listen-client-urls
       - http://0.0.0.0:2379
       - --initial-cluster
@@ -110,6 +120,7 @@ services:
 
   etcd-3:
     image: quay.io/coreos/etcd:v3.7.1
+    restart: unless-stopped
     volumes:
       - etcd3_data:/etcd-data
     ports:
@@ -124,7 +135,7 @@ services:
       - --listen-peer-urls
       - http://0.0.0.0:2380
       - --advertise-client-urls
-      - http://localhost:12373
+      - http://etcd-3:2379
       - --listen-client-urls
       - http://0.0.0.0:2379
       - --initial-cluster
