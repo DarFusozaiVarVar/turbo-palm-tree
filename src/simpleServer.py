@@ -3,6 +3,7 @@ import json
 import logging
 import os
 import socket
+import subprocess
 from contextlib import asynccontextmanager
 from datetime import datetime
 from pathlib import Path
@@ -275,16 +276,16 @@ async def deregister_instance_on_shutdown():
 async def etcd_nodes():
     try:
         nodes = etcd_cluster.etcd_member_list()
-        try:
-            nodes.update(etcd_cluster.etcd_instance_list())
-        except Exception as e:
-            # Список участников etcd доступен, даже если реестр приложений недоступен.
-            logger.warning(f"Не удалось получить список экземпляров приложения: {e}")
-            nodes.update({
-                "instances_count": 0,
-                "instances": [],
-                "instances_error": str(e),
-            })
+        # try:
+        #     nodes.update(etcd_cluster.etcd_instance_list())
+        # except Exception as e:
+        #     # Список участников etcd доступен, даже если реестр приложений недоступен.
+        #     logger.warning(f"Не удалось получить список экземпляров приложения: {e}")
+        #     nodes.update({
+        #         "instances_count": 0,
+        #         "instances": [],
+        #         "instances_error": str(e),
+        #     })
         return JSONResponse(nodes)
     except Exception as e:
         logger.warning(f"Ошибка: {e}", exc_info=True)
@@ -307,14 +308,30 @@ async def etcd_add_node(peer_url: str, is_learner: bool = True):
             status_code=400,
             detail="peer_url должен начинаться с http:// или https://",
         )
-
     try:
         added_node = etcd_cluster.etcd_member_add(
             peer_url,
             is_learner=is_learner,
         )
+        # node_num = added_node["id"]
+        # peer_urls = ",".join(added_node["peer_urls"])+f",{peer_url}"
+        # name = added_node["name"]
+        # cmd = f"docker run -d --name etcd-node-{node_num} --hostname etcd-node \
+        #         --network turbo-palm-tree \
+        #         -v etcd_node_data:/etcd-data \
+        #         quay.io/coreos/etcd:v3.7.1 /usr/local/bin/etcd \
+        #         --name=etcd-node \
+        #         --data-dir=/etcd-data \
+        #         --initial-advertise-peer-urls={peer_url} \
+        #         --listen-peer-urls=http://0.0.0.0:2380 \
+        #         --advertise-client-urls=http://{name}:2379 \
+        #         --listen-client-urls=http://0.0.0.0:2379 \
+        #         --initial-cluster=etcd-1={peer_urls} \
+        #         --initial-cluster-state=existing"
+        # os.system(cmd)
         logger.info(f"В кластер etcd добавлен узел: {added_node}")
         return JSONResponse(added_node)
+        
     except Exception as e:
         logger.warning(f"Ошибка: {e}", exc_info=True)
         raise HTTPException(status_code=503, detail=str(e))

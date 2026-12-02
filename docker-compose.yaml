@@ -27,7 +27,6 @@ services:
       PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: 'False'
   http-server-1:
     build: ./src
-    restart: unless-stopped
     environment:
       ETCD_ENDPOINTS: etcd-1:2379,etcd-2:2379,etcd-3:2379
     depends_on: 
@@ -43,7 +42,6 @@ services:
       
   http-server-2:
     build: ./src
-    restart: unless-stopped
     environment:
       ETCD_ENDPOINTS: etcd-1:2379,etcd-2:2379,etcd-3:2379
     depends_on: 
