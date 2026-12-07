@@ -1,0 +1,4 @@
+- [ ] Create endpoints for data reading from DBs and data writing, each operation in seperate endpoint
+- [ ] use Patroni for replication, as DCS use etcd
+- [ ] versions should be compatible
+- [ ] try to make the deny of leader, with usage of **failover** and **switchover**. When executing this step, measure the time required to restore write capability, demonstrate that data entered prior to the failure remains accessible, and verify that the Patroni logs show the "failed" node returning to an operational state.  

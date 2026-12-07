@@ -2,6 +2,7 @@ import asyncio
 import json
 import logging
 import os
+import re
 import socket
 import subprocess
 from contextlib import asynccontextmanager
@@ -84,7 +85,9 @@ async def lifespan(app: FastAPI):
     try:
         yield
     finally:
-        await deregister_instance_on_shutdown()
+        # Никакого специального исключения из списка активных узлов.
+        # Останавливаем только heartbeat; ключ исчезнет по истечении lease.
+        await stop_instance_heartbeat_on_shutdown()
 
 
 app = FastAPI(lifespan=lifespan)
@@ -220,6 +223,7 @@ async def create_post(post_data: str):
         logger.warning(f"Ошибка форматирования данных: {e}", exc_info=True)
 
 import etcd_methods
+import docker_manager
 
 # cluster = [
 #     "etcd-1:2379",
@@ -238,20 +242,47 @@ etcd_cluster = etcd_methods.ETCD_CLUSTER(cluster)
 INSTANCE_NAME = os.environ.get("APP_INSTANCE_NAME") or socket.gethostname()
 INSTANCE_ADDRESS = os.environ.get("APP_INSTANCE_ADDRESS") or f"http://{INSTANCE_NAME}:8000"
 
+# TTL etcd-аренды активного узла. Отказ процесса обнаруживается по истечении
+# аренды, без специального graceful shutdown.
+try:
+    INSTANCE_TTL = int(os.environ.get("APP_INSTANCE_TTL", "10"))
+except ValueError:
+    INSTANCE_TTL = 10
+if INSTANCE_TTL <= 0:
+    INSTANCE_TTL = 10
 
-async def register_instance_on_startup():
+_background_tasks: set[asyncio.Task] = set()
+
+
+async def _register_instance() -> dict:
     metadata = {
         "service": "http-server",
         "pid": os.getpid(),
     }
+    return await asyncio.to_thread(
+        etcd_cluster.etcd_instance_register,
+        INSTANCE_NAME,
+        INSTANCE_ADDRESS,
+        metadata,
+        INSTANCE_TTL,
+    )
+
+
+async def _register_instance_forever():
+    while True:
+        try:
+            registered = await _register_instance()
+            logger.info(f"Экземпляр приложения зарегистрирован в etcd: {registered}")
+            return
+        except Exception as e:
+            logger.warning(f"Повторная регистрация в etcd не удалась: {e}")
+            await asyncio.sleep(2)
+
+
+async def register_instance_on_startup():
     for attempt in range(1, 11):
         try:
-            registered = await asyncio.to_thread(
-                etcd_cluster.etcd_instance_register,
-                INSTANCE_NAME,
-                INSTANCE_ADDRESS,
-                metadata,
-            )
+            registered = await _register_instance()
             logger.info(f"Экземпляр приложения зарегистрирован в etcd: {registered}")
             return
         except Exception as e:
@@ -261,39 +292,30 @@ async def register_instance_on_startup():
             )
             await asyncio.sleep(2)
 
-    logger.error("Регистрация экземпляра приложения в etcd не удалась")
+    logger.error(
+        "Регистрация экземпляра приложения в etcd не удалась, "
+        "продолжаем попытки в фоне"
+    )
+    task = asyncio.create_task(_register_instance_forever())
+    _background_tasks.add(task)
+    task.add_done_callback(_background_tasks.discard)
 
 
-async def deregister_instance_on_shutdown():
+async def stop_instance_heartbeat_on_shutdown():
     try:
         await asyncio.to_thread(etcd_cluster.etcd_instance_deregister, INSTANCE_NAME)
-        logger.info(f"Экземпляр приложения {INSTANCE_NAME} удалён из etcd")
+        logger.info(
+            f"Heartbeat экземпляра {INSTANCE_NAME} остановлен. "
+            "Активная запись будет удалена etcd по истечении аренды."
+        )
     except Exception as e:
-        logger.warning(f"Не удалось удалить экземпляр приложения из etcd: {e}")
+        logger.warning(f"Не удалось остановить heartbeat экземпляра: {e}")
 
 
 @app.get("/nodes")
-async def etcd_nodes():
-    try:
-        nodes = etcd_cluster.etcd_member_list()
-        # try:
-        #     nodes.update(etcd_cluster.etcd_instance_list())
-        # except Exception as e:
-        #     # Список участников etcd доступен, даже если реестр приложений недоступен.
-        #     logger.warning(f"Не удалось получить список экземпляров приложения: {e}")
-        #     nodes.update({
-        #         "instances_count": 0,
-        #         "instances": [],
-        #         "instances_error": str(e),
-        #     })
-        return JSONResponse(nodes)
-    except Exception as e:
-        logger.warning(f"Ошибка: {e}", exc_info=True)
-        raise HTTPException(status_code=503, detail=str(e))
-
-
-@app.get("/instances")
-async def app_instances():
+@app.get("/allNodes")
+async def app_all_nodes():
+    """Список всех узлов кластера приложения (не только активных)."""
     try:
         return JSONResponse(etcd_cluster.etcd_instance_list())
     except Exception as e:
@@ -301,8 +323,142 @@ async def app_instances():
         raise HTTPException(status_code=503, detail=str(e))
 
 
+@app.get("/instances")
+async def app_instances():
+    # Оставлено для совместимости с прежним именем эндпоинта.
+    return await app_all_nodes()
+
+
+@app.get("/activeNodes")
+async def app_active_nodes():
+    """Список активных узлов кластера приложения."""
+    try:
+        active = etcd_cluster.etcd_instance_list_active()
+        try:
+            total_registered = etcd_cluster.etcd_instance_list()["nodes_count"]
+        except Exception as e:
+            logger.warning(f"Не удалось получить список всех узлов: {e}")
+            total_registered = active["active_count"]
+
+        return JSONResponse({
+            "total_registered": total_registered,
+            "active_count": active["active_count"],
+            "active_nodes": active["active_nodes"],
+        })
+    except Exception as e:
+        logger.warning(f"Ошибка: {e}", exc_info=True)
+        raise HTTPException(status_code=503, detail=str(e))
+
+
+@app.get("/etcdNodes")
+async def etcd_nodes():
+    """Диагностика: список участников etcd (не узлов приложения)."""
+    try:
+        return JSONResponse(etcd_cluster.etcd_member_list())
+    except Exception as e:
+        logger.warning(f"Ошибка: {e}", exc_info=True)
+        raise HTTPException(status_code=503, detail=str(e))
+
+
+@app.get("/etcdActiveNodes")
+async def etcd_active_nodes():
+    """Диагностика: список доступных участников etcd."""
+    try:
+        return JSONResponse(etcd_cluster.etcd_member_list_active())
+    except Exception as e:
+        logger.warning(f"Ошибка: {e}", exc_info=True)
+        raise HTTPException(status_code=503, detail=str(e))
+
+
+def _next_instance_name() -> str:
+    try:
+        existing = {
+            node.get("name")
+            for node in etcd_cluster.etcd_instance_list()["nodes"]
+            if isinstance(node, dict)
+        }
+    except Exception:
+        existing = set()
+
+    index = 1
+    while f"http-server-{index}" in existing:
+        index += 1
+    return f"http-server-{index}"
+
+
+async def _wait_for_instance_registration(name: str, timeout: float = 20.0) -> bool:
+    loop = asyncio.get_running_loop()
+    deadline = loop.time() + timeout
+    while loop.time() < deadline:
+        try:
+            nodes = await asyncio.to_thread(etcd_cluster.etcd_instance_list)
+            active = await asyncio.to_thread(etcd_cluster.etcd_instance_list_active)
+            all_names = {
+                node.get("name")
+                for node in nodes["nodes"]
+                if isinstance(node, dict)
+            }
+            active_names = {
+                node.get("name")
+                for node in active["active_nodes"]
+                if isinstance(node, dict)
+            }
+            if name in all_names and name in active_names:
+                return True
+        except Exception as e:
+            logger.debug(f"Ожидание регистрации {name}: {e}")
+        await asyncio.sleep(0.5)
+    return False
+
+
 @app.post("/addNode")
+async def add_app_node(request: Request, name: str | None = None):
+    """Создаёт новый контейнер приложения и ждёт его регистрации в etcd."""
+    try:
+        try:
+            body = await request.json()
+        except Exception:
+            body = {}
+        if name is None and isinstance(body, dict):
+            name = body.get("name")
+
+        name = (name or "").strip() or _next_instance_name()
+        if not re.fullmatch(r"[A-Za-z0-9](?:[A-Za-z0-9.-]{0,61}[A-Za-z0-9])?", name):
+            raise HTTPException(
+                status_code=400,
+                detail="name должен быть корректным именем Docker-контейнера",
+            )
+
+        address = f"http://{name}:8000"
+        container = await asyncio.to_thread(
+            docker_manager.create_app_container,
+            name,
+            {
+                "ETCD_ENDPOINTS": ",".join(etcd_cluster.ETCD_NODES),
+                "APP_INSTANCE_NAME": name,
+                "APP_INSTANCE_ADDRESS": address,
+                "APP_INSTANCE_TTL": str(INSTANCE_TTL),
+            },
+        )
+
+        registered = await _wait_for_instance_registration(name)
+        result = {
+            **container,
+            "address": address,
+            "registered": registered,
+        }
+        logger.info(f"Добавлен новый узел приложения: {result}")
+        return JSONResponse(result, status_code=201 if registered else 202)
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.warning(f"Ошибка добавления узла: {e}", exc_info=True)
+        raise HTTPException(status_code=503, detail=str(e))
+
+
+@app.post("/addEtcdNode")
 async def etcd_add_node(peer_url: str, is_learner: bool = True):
+    """Диагностическое добавление участника etcd (не используется кластером приложения)."""
     if not peer_url.startswith(("http://", "https://")):
         raise HTTPException(
             status_code=400,
@@ -313,35 +469,8 @@ async def etcd_add_node(peer_url: str, is_learner: bool = True):
             peer_url,
             is_learner=is_learner,
         )
-        # node_num = added_node["id"]
-        # peer_urls = ",".join(added_node["peer_urls"])+f",{peer_url}"
-        # name = added_node["name"]
-        # cmd = f"docker run -d --name etcd-node-{node_num} --hostname etcd-node \
-        #         --network turbo-palm-tree \
-        #         -v etcd_node_data:/etcd-data \
-        #         quay.io/coreos/etcd:v3.7.1 /usr/local/bin/etcd \
-        #         --name=etcd-node \
-        #         --data-dir=/etcd-data \
-        #         --initial-advertise-peer-urls={peer_url} \
-        #         --listen-peer-urls=http://0.0.0.0:2380 \
-        #         --advertise-client-urls=http://{name}:2379 \
-        #         --listen-client-urls=http://0.0.0.0:2379 \
-        #         --initial-cluster=etcd-1={peer_urls} \
-        #         --initial-cluster-state=existing"
-        # os.system(cmd)
         logger.info(f"В кластер etcd добавлен узел: {added_node}")
         return JSONResponse(added_node)
-        
-    except Exception as e:
-        logger.warning(f"Ошибка: {e}", exc_info=True)
-        raise HTTPException(status_code=503, detail=str(e))
-
-
-@app.get("/activeNodes")
-async def etcd_active_notes():
-    try:
-        json_comp_response = JSONResponse(etcd_cluster.etcd_member_list_active())
-        return json_comp_response
     except Exception as e:
         logger.warning(f"Ошибка: {e}", exc_info=True)
         raise HTTPException(status_code=503, detail=str(e))

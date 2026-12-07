@@ -3,11 +3,12 @@ import webbrowser
 
 url = "http://localhost:8080/docs#/"
 webbrowser.open(url)
+#http://etcd-node:2380
 
 print("Awaiting for \"c\" to continue")
-input = input()
+inp = input()
 
-if input == "c":
+if inp == "c":
     os.system("docker run -d --name etcd-node --hostname etcd-node \
   --network turbo-palm-tree_default \
   -v etcd_node_data:/etcd-data \
@@ -22,10 +23,10 @@ if input == "c":
   --initial-cluster-state=existing")
 
 print("press Enter to continue")
-input = input()
+inp= input()
 os.system("docker compose exec etcd-1 etcdctl member list -w table")
 
 print("Awaiting for id of the new node to continue")
-input = input()
+inp = input()
 
-os.system(f"docker compose exec etcd-1 etcdctl member promote {input}")
+os.system(f"docker compose exec etcd-1 etcdctl member promote {inp}")

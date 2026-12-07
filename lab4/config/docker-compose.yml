@@ -1,0 +1,163 @@
+services:
+  database-1:
+    image: postgres:17-alpine
+    volumes: 
+      - ./postgres_container/01-init.sql:/docker-entrypoint-initdb.d/01-init.sql
+      -  db_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    env_file:
+      - ./src/.env.secrets
+    depends_on:
+      - patroni1
+  database-2:
+    image: postgres:17-alpine
+    volumes: 
+      - ./postgres_container/01-init.sql:/docker-entrypoint-initdb.d/01-init.sql
+      -  db_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    env_file:
+      - ./src/.env.secrets
+  database-3:
+    image: postgres:17-alpine
+    volumes: 
+      - ./postgres_container/01-init.sql:/docker-entrypoint-initdb.d/01-init.sql
+      -  db_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    env_file:
+      - ./src/.env.secrets
+    depends_on:
+      - patroni2
+  http-server-1:
+    build: ./src
+    environment:
+      ETCD_ENDPOINTS: etcd-1:2379,etcd-2:2379,etcd-3:2379
+      APP_INSTANCE_NAME: http-server-1
+      APP_INSTANCE_ADDRESS: http://http-server-1:8000
+      APP_INSTANCE_TTL: "5"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    depends_on: 
+      - database
+      - etcd-1
+      - etcd-2
+      - etcd-3
+    healthcheck:
+      test: ["CMD-SHELL", "python3 -c 'import urllib.request; urllib.request.urlopen(\"http://localhost:8000\")'"]
+      interval: 5s
+      retries: 10
+      start_period: 4s
+      
+  http-server-2:
+    build: ./src
+    environment:
+      ETCD_ENDPOINTS: etcd-1:2379,etcd-2:2379,etcd-3:2379
+      APP_INSTANCE_NAME: http-server-2
+      APP_INSTANCE_ADDRESS: http://http-server-2:8000
+      APP_INSTANCE_TTL: "5"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    depends_on: 
+      - database
+      - etcd-1
+      - etcd-2
+      - etcd-3
+    healthcheck:
+      test: ["CMD-SHELL", "python3 -c 'import urllib.request; urllib.request.urlopen(\"http://localhost:8000\")'"]
+      interval: 5s
+      retries: 10
+      start_period: 4s
+  proxy:
+    image: haproxy:3.4.4
+    volumes:
+      - ./haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+    ports:
+      - "8080:8000"
+      - "8404:8404"
+    depends_on:
+      http-server-1:
+      # ждём статуса healthy от обоих серверов
+        condition: service_healthy
+      http-server-2:
+        condition: service_healthy
+  etcd-1:
+    image: quay.io/coreos/etcd:v3.7.1
+    restart: unless-stopped
+    volumes:
+      - etcd1_data:/etcd-data
+    ports:
+      - "12371:2379"
+    command:
+      - /usr/local/bin/etcd
+      - --data-dir=/etcd-data
+      - --name
+      - etcd-1
+      - --initial-advertise-peer-urls
+      - http://etcd-1:2380
+      - --listen-peer-urls
+      - http://0.0.0.0:2380
+      - --advertise-client-urls
+      - http://etcd-1:2379
+      - --listen-client-urls
+      - http://0.0.0.0:2379
+      - --initial-cluster
+      - etcd-1=http://etcd-1:2380,etcd-2=http://etcd-2:2380,etcd-3=http://etcd-3:2380
+      - --initial-cluster-state
+      - new
+  etcd-2:
+    image: quay.io/coreos/etcd:v3.7.1
+    restart: unless-stopped
+    volumes:
+      - etcd2_data:/etcd-data
+    ports:
+      - "12372:2379"
+    command:
+      - /usr/local/bin/etcd
+      - --data-dir=/etcd-data
+      - --name
+      - etcd-2
+      - --initial-advertise-peer-urls
+      - http://etcd-2:2380
+      - --listen-peer-urls
+      - http://0.0.0.0:2380
+      - --advertise-client-urls
+      - http://etcd-2:2379
+      - --listen-client-urls
+      - http://0.0.0.0:2379
+      - --initial-cluster
+      - etcd-1=http://etcd-1:2380,etcd-2=http://etcd-2:2380,etcd-3=http://etcd-3:2380
+      - --initial-cluster-state
+      - new
+
+  etcd-3:
+    image: quay.io/coreos/etcd:v3.7.1
+    restart: unless-stopped
+    volumes:
+      - etcd3_data:/etcd-data
+    ports:
+      - "12373:2379"
+    command:
+      - /usr/local/bin/etcd
+      - --data-dir=/etcd-data
+      - --name
+      - etcd-3
+      - --initial-advertise-peer-urls
+      - http://etcd-3:2380
+      - --listen-peer-urls
+      - http://0.0.0.0:2380
+      - --advertise-client-urls
+      - http://etcd-3:2379
+      - --listen-client-urls
+      - http://0.0.0.0:2379
+      - --initial-cluster
+      - etcd-1=http://etcd-1:2380,etcd-2=http://etcd-2:2380,etcd-3=http://etcd-3:2380
+      - --initial-cluster-state
+      - new
+
+volumes:
+  db_data:
+  etcd1_data:
+  etcd2_data:
+  etcd3_data:

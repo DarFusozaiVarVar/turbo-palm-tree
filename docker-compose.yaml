@@ -29,6 +29,11 @@ services:
     build: ./src
     environment:
       ETCD_ENDPOINTS: etcd-1:2379,etcd-2:2379,etcd-3:2379
+      APP_INSTANCE_NAME: http-server-1
+      APP_INSTANCE_ADDRESS: http://http-server-1:8000
+      APP_INSTANCE_TTL: "5"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
     depends_on: 
       - database
       - etcd-1
@@ -44,6 +49,11 @@ services:
     build: ./src
     environment:
       ETCD_ENDPOINTS: etcd-1:2379,etcd-2:2379,etcd-3:2379
+      APP_INSTANCE_NAME: http-server-2
+      APP_INSTANCE_ADDRESS: http://http-server-2:8000
+      APP_INSTANCE_TTL: "5"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
     depends_on: 
       - database
       - etcd-1
