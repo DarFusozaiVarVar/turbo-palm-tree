@@ -7,7 +7,7 @@ x-patroni-common: &patroni-common
   image: lab4-patroni:4.1.5-pg16
   restart: unless-stopped
   volumes:
-    - ./patroni.yaml:/etc/patroni/patroni.yaml:ro
+    - ./patroni.yml:/etc/patroni/patroni.yml:ro
   environment: &patroni-env
     PATRONI_SCOPE: ha-demo
     PATRONI_ETCD3_HOSTS: etcd-1:2379,etcd-2:2379,etcd-3:2379
@@ -115,7 +115,7 @@ services:
       PATRONI_RESTAPI_CONNECT_ADDRESS: patroni-1:8008
       PATRONI_POSTGRESQL_CONNECT_ADDRESS: patroni-1:5432
     volumes:
-      - ./patroni.yaml:/etc/patroni/patroni.yaml:ro
+      - ./patroni.yml:/etc/patroni/patroni.yml:ro
       - pgdata-1:/home/postgres/data
     ports:
       - "8008:8008"
@@ -128,7 +128,7 @@ services:
       PATRONI_RESTAPI_CONNECT_ADDRESS: patroni-2:8008
       PATRONI_POSTGRESQL_CONNECT_ADDRESS: patroni-2:5432
     volumes:
-      - ./patroni.yaml:/etc/patroni/patroni.yaml:ro
+      - ./patroni.yml:/etc/patroni/patroni.yml:ro
       - pgdata-2:/home/postgres/data
     ports:
       - "8009:8008"
@@ -141,7 +141,7 @@ services:
       PATRONI_RESTAPI_CONNECT_ADDRESS: patroni-3:8008
       PATRONI_POSTGRESQL_CONNECT_ADDRESS: patroni-3:5432
     volumes:
-      - ./patroni.yaml:/etc/patroni/patroni.yaml:ro
+      - ./patroni.yml:/etc/patroni/patroni.yml:ro
       - pgdata-3:/home/postgres/data
     ports:
       - "8010:8008"
