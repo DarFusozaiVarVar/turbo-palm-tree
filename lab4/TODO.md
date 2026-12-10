@@ -1,4 +1,11 @@
-- [ ] Create endpoints for data reading from DBs and data writing, each operation in seperate endpoint
-- [ ] use Patroni for replication, as DCS use etcd
-- [ ] versions should be compatible
-- [ ] try to make the deny of leader, with usage of **failover** and **switchover**. When executing this step, measure the time required to restore write capability, demonstrate that data entered prior to the failure remains accessible, and verify that the Patroni logs show the "failed" node returning to an operational state.  
+- [x] Create endpoints for data reading from DBs and data writing, each operation in a separate endpoint
+  - write: `POST /api/users` -> HAProxy `:5432` -> Patroni primary
+  - read: `GET /api/users`, `GET /api/users/{id}` -> HAProxy `:5433` -> streaming replica
+- [x] Use Patroni for replication, use etcd as DCS
+  - 3 Patroni/PostgreSQL 16.2 nodes, 3 etcd 3.7.1 members (Raft quorum)
+- [x] Versions should be compatible
+  - PostgreSQL 16.2, Patroni 4.1.5, etcd 3.7.1, HAProxy 3.4.4, Python 3.14
+- [x] Try to make the deny of leader, with usage of **failover** and **switchover**. When executing this step, measure the time required to restore write capability, demonstrate that data entered prior to the failure remains accessible, and verify that the Patroni logs show the "failed" node returning to an operational state.
+  - `config/init_HA-system.sh failover` — kills the leader, measures election and write recovery, verifies the pre-failure row, restarts the node and prints its Patroni rejoin log.
+  - `config/init_HA-system.sh switchover` — planned switchover with `patronictl`, measures switchover time, verifies data.
+  - Demo output is saved under `lab4/artifacts/`.

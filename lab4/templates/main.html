@@ -5,19 +5,164 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="X-UA-Compatible" content="ie=edge">
-  <title>My Website</title>
-  <link rel="stylesheet" href="../css/style.css">
-  <!-- <link rel="icon" href="./favicon.ico" type="image/x-icon"> -->
+  <title>{{ title }}</title>
+  <link rel="stylesheet" href="/css/style.css">
 </head>
 
 <body>
   <header>
-    <h1>Lab 4 test page</h1>
+    <h1>Lab 4 &middot; PostgreSQL HA</h1>
+    <p class="subtitle">Writes go to the Patroni primary, reads go to a streaming replica. HAProxy picks the nodes.</p>
   </header>
+
   <main>
-    <div></div>
+    <section class="card">
+      <h2>Add user (write)</h2>
+      <form id="user-form">
+        <label for="name">Name</label>
+        <input id="name" name="name" maxlength="100" placeholder="Ada Lovelace" required>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" maxlength="200" placeholder="ada@example.com" required>
+        <button id="submit" type="submit">Write to primary</button>
+      </form>
+      <div id="toast" class="toast"></div>
+
+      <h2 style="margin-top:24px">Cluster connection</h2>
+      <div class="row" style="margin-bottom:10px">
+        <span class="status"><span id="write-dot" class="dot"></span> write :5432</span>
+        <span class="status"><span id="read-dot" class="dot"></span> read :5433</span>
+      </div>
+      <p id="health-detail" class="hint">Checking connections&hellip;</p>
+      <p class="hint">
+        Data written through <code>POST /api/users</code> is read back through
+        <code>GET /api/users</code>, which connects to HAProxy port 5433 and therefore to a replica.
+      </p>
+    </section>
+
+    <section class="card">
+      <div class="toolbar">
+        <h2 style="margin:0">Users (read from replica)</h2>
+        <button id="refresh" class="secondary" type="button">Refresh</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Created</th>
+          </tr>
+        </thead>
+        <tbody id="users">
+          <tr><td colspan="4" class="empty">Loading&hellip;</td></tr>
+        </tbody>
+      </table>
+      <p id="read-meta" class="hint" style="margin-top:12px"></p>
+    </section>
   </main>
-  <footer></footer>
+
+  <footer>Patroni + etcd + PostgreSQL + HAProxy. HAProxy statistics: <span class="mono">http://localhost:7000/</span></footer>
+
+  <script>
+    const usersBody = document.querySelector("#users");
+    const readMeta = document.querySelector("#read-meta");
+    const toast = document.querySelector("#toast");
+    const submit = document.querySelector("#submit");
+    const writeDot = document.querySelector("#write-dot");
+    const readDot = document.querySelector("#read-dot");
+    const healthDetail = document.querySelector("#health-detail");
+
+    function showToast(message, kind) {
+      toast.textContent = message;
+      toast.className = "toast show " + (kind || "");
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    async function loadUsers() {
+      usersBody.innerHTML = '<tr><td colspan="4" class="empty">Loading&hellip;</td></tr>';
+      try {
+        const response = await fetch("/api/users?limit=100");
+        const body = await response.json();
+        if (!response.ok) throw new Error(body.detail || "read failed");
+
+        if (!body.users.length) {
+          usersBody.innerHTML = '<tr><td colspan="4" class="empty">No users yet. Add one on the left.</td></tr>';
+        } else {
+          usersBody.innerHTML = body.users.map((user) => `
+            <tr>
+              <td>${user.id}</td>
+              <td>${escapeHtml(user.name)}</td>
+              <td class="mono">${escapeHtml(user.email)}</td>
+              <td class="mono">${escapeHtml((user.created_at || "").replace("T", " ").slice(0, 19))}</td>
+            </tr>`).join("");
+        }
+
+        readMeta.textContent =
+          `Replica ${body.server} · pg_is_in_recovery=${body.is_replica} · ${body.count} row(s)`;
+      } catch (error) {
+        usersBody.innerHTML = `<tr><td colspan="4" class="empty">Read error: ${escapeHtml(error.message)}</td></tr>`;
+        readMeta.textContent = "";
+      }
+    }
+
+    async function checkHealth() {
+      try {
+        const response = await fetch("/health");
+        const body = await response.json();
+        writeDot.className = "dot " + (body.primary && body.primary.ok ? "ok" : "bad");
+        readDot.className = "dot " + (body.replica && body.replica.ok ? "ok" : "bad");
+
+        const primary = body.primary || {};
+        const replica = body.replica || {};
+        healthDetail.textContent =
+          `Primary: ${primary.ok ? primary.role + " @ " + primary.server : "unavailable"} · ` +
+          `Replica: ${replica.ok ? replica.role + " @ " + replica.server : "unavailable"}`;
+      } catch (error) {
+        writeDot.className = "dot bad";
+        readDot.className = "dot bad";
+        healthDetail.textContent = "Health check failed: " + error.message;
+      }
+    }
+
+    document.querySelector("#user-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      submit.disabled = true;
+      try {
+        const payload = {
+          name: document.querySelector("#name").value,
+          email: document.querySelector("#email").value,
+        };
+        const response = await fetch("/api/users", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const body = await response.json();
+        if (!response.ok) throw new Error(body.detail || "write failed");
+
+        showToast(`User #${body.user.id} written to the primary.`, "ok");
+        event.target.reset();
+        await loadUsers();
+      } catch (error) {
+        showToast("Write error: " + error.message, "bad");
+      } finally {
+        submit.disabled = false;
+      }
+    });
+
+    document.querySelector("#refresh").addEventListener("click", loadUsers);
+
+    loadUsers();
+    checkHealth();
+    setInterval(checkHealth, 5000);
+  </script>
 </body>
 
 </html>

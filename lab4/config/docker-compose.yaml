@@ -1,0 +1,221 @@
+name: lab4-ha
+
+x-patroni-common: &patroni-common
+  build:
+    context: ./patroni
+    dockerfile: Dockerfile
+  image: lab4-patroni:4.1.5-pg16
+  restart: unless-stopped
+  volumes:
+    - ./patroni.yaml:/etc/patroni/patroni.yaml:ro
+  environment: &patroni-env
+    PATRONI_SCOPE: ha-demo
+    PATRONI_ETCD3_HOSTS: etcd-1:2379,etcd-2:2379,etcd-3:2379
+  depends_on:
+    etcd-1:
+      condition: service_healthy
+    etcd-2:
+      condition: service_healthy
+    etcd-3:
+      condition: service_healthy
+  healthcheck:
+    test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8008/health >/dev/null || exit 1"]
+    interval: 5s
+    timeout: 3s
+    retries: 30
+    start_period: 30s
+
+services:
+  etcd-1:
+    image: quay.io/coreos/etcd:v3.7.1
+    restart: unless-stopped
+    environment:
+      ETCDCTL_API: "3"
+    volumes:
+      - etcd1_data:/etcd-data
+    ports:
+      - "12371:2379"
+    command:
+      - /usr/local/bin/etcd
+      - --data-dir=/etcd-data
+      - --name=etcd-1
+      - --initial-advertise-peer-urls=http://etcd-1:2380
+      - --listen-peer-urls=http://0.0.0.0:2380
+      - --advertise-client-urls=http://etcd-1:2379
+      - --listen-client-urls=http://0.0.0.0:2379
+      - --initial-cluster=etcd-1=http://etcd-1:2380,etcd-2=http://etcd-2:2380,etcd-3=http://etcd-3:2380
+      - --initial-cluster-state=new
+      - --initial-cluster-token=lab4-etcd-cluster
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/etcdctl", "--endpoints=http://127.0.0.1:2379", "endpoint", "health"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+
+  etcd-2:
+    image: quay.io/coreos/etcd:v3.7.1
+    restart: unless-stopped
+    environment:
+      ETCDCTL_API: "3"
+    volumes:
+      - etcd2_data:/etcd-data
+    ports:
+      - "12372:2379"
+    command:
+      - /usr/local/bin/etcd
+      - --data-dir=/etcd-data
+      - --name=etcd-2
+      - --initial-advertise-peer-urls=http://etcd-2:2380
+      - --listen-peer-urls=http://0.0.0.0:2380
+      - --advertise-client-urls=http://etcd-2:2379
+      - --listen-client-urls=http://0.0.0.0:2379
+      - --initial-cluster=etcd-1=http://etcd-1:2380,etcd-2=http://etcd-2:2380,etcd-3=http://etcd-3:2380
+      - --initial-cluster-state=new
+      - --initial-cluster-token=lab4-etcd-cluster
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/etcdctl", "--endpoints=http://127.0.0.1:2379", "endpoint", "health"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+
+  etcd-3:
+    image: quay.io/coreos/etcd:v3.7.1
+    restart: unless-stopped
+    environment:
+      ETCDCTL_API: "3"
+    volumes:
+      - etcd3_data:/etcd-data
+    ports:
+      - "12373:2379"
+    command:
+      - /usr/local/bin/etcd
+      - --data-dir=/etcd-data
+      - --name=etcd-3
+      - --initial-advertise-peer-urls=http://etcd-3:2380
+      - --listen-peer-urls=http://0.0.0.0:2380
+      - --advertise-client-urls=http://etcd-3:2379
+      - --listen-client-urls=http://0.0.0.0:2379
+      - --initial-cluster=etcd-1=http://etcd-1:2380,etcd-2=http://etcd-2:2380,etcd-3=http://etcd-3:2380
+      - --initial-cluster-state=new
+      - --initial-cluster-token=lab4-etcd-cluster
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/etcdctl", "--endpoints=http://127.0.0.1:2379", "endpoint", "health"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+
+  patroni-1:
+    <<: *patroni-common
+    environment:
+      <<: *patroni-env
+      PATRONI_NAME: patroni-1
+      PATRONI_RESTAPI_CONNECT_ADDRESS: patroni-1:8008
+      PATRONI_POSTGRESQL_CONNECT_ADDRESS: patroni-1:5432
+    volumes:
+      - ./patroni.yaml:/etc/patroni/patroni.yaml:ro
+      - pgdata-1:/home/postgres/data
+    ports:
+      - "8008:8008"
+
+  patroni-2:
+    <<: *patroni-common
+    environment:
+      <<: *patroni-env
+      PATRONI_NAME: patroni-2
+      PATRONI_RESTAPI_CONNECT_ADDRESS: patroni-2:8008
+      PATRONI_POSTGRESQL_CONNECT_ADDRESS: patroni-2:5432
+    volumes:
+      - ./patroni.yaml:/etc/patroni/patroni.yaml:ro
+      - pgdata-2:/home/postgres/data
+    ports:
+      - "8009:8008"
+
+  patroni-3:
+    <<: *patroni-common
+    environment:
+      <<: *patroni-env
+      PATRONI_NAME: patroni-3
+      PATRONI_RESTAPI_CONNECT_ADDRESS: patroni-3:8008
+      PATRONI_POSTGRESQL_CONNECT_ADDRESS: patroni-3:5432
+    volumes:
+      - ./patroni.yaml:/etc/patroni/patroni.yaml:ro
+      - pgdata-3:/home/postgres/data
+    ports:
+      - "8010:8008"
+
+  # -------------------------------------------------------------------------
+  # Single entry point for applications.
+  #   5432 -> current primary  (Patroni /primary  == 200)
+  #   5433 -> streaming replicas (Patroni /replica == 200)
+  #   7000 -> HAProxy statistics page
+  # -------------------------------------------------------------------------
+  haproxy:
+    image: haproxy:3.4.4
+    restart: unless-stopped
+    volumes:
+      - ./haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+    ports:
+      - "5432:5432"
+      - "5433:5433"
+      - "7000:7000"
+    depends_on:
+      patroni-1:
+        condition: service_started
+      patroni-2:
+        condition: service_started
+      patroni-3:
+        condition: service_started
+    healthcheck:
+      test: ["CMD-SHELL", "haproxy -c -f /usr/local/etc/haproxy/haproxy.cfg >/dev/null 2>&1 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+
+  # -------------------------------------------------------------------------
+  # Demo application: writes through :5432, reads through :5433.
+  # -------------------------------------------------------------------------
+  app:
+    build:
+      context: ..
+      dockerfile: dockerfile
+    image: lab4-app:latest
+    restart: unless-stopped
+    env_file:
+      - .env.secrets
+    environment:
+      # Credentials of the Patroni bootstrap superuser.  They are kept here
+      # as lab defaults because .env.secrets may contain unrelated values.
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: postgres
+      LOG_PATH: /app/logs/app.log
+      POSTGRES_WRITE_HOST: haproxy
+      POSTGRES_WRITE_PORT: "5432"
+      POSTGRES_READ_HOST: haproxy
+      POSTGRES_READ_PORT: "5433"
+    ports:
+      - "8000:8000"
+    volumes:
+      - app_logs:/app/logs
+    depends_on:
+      haproxy:
+        condition: service_started
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')\" >/dev/null 2>&1 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+
+volumes:
+  pgdata-1:
+  pgdata-2:
+  pgdata-3:
+  etcd1_data:
+  etcd2_data:
+  etcd3_data:
+  app_logs:
