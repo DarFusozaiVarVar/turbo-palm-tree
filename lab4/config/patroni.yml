@@ -1,68 +1,38 @@
-# ---------------------------------------------------------------------------
-# Patroni configuration shared by all three nodes.
-#
-# The values that must be unique per node (name, connect addresses) are
-# injected through PATRONI_* environment variables in docker-compose.yml:
-#   PATRONI_NAME
-#   PATRONI_RESTAPI_CONNECT_ADDRESS
-#   PATRONI_POSTGRESQL_CONNECT_ADDRESS
-# ---------------------------------------------------------------------------
-
-# Cluster name. MUST be identical on every node.
+# имя кластера; ОБЯЗАТЕЛЬНО одинаковое на всех узлах yaml
 scope: ha-demo
-
-# Default node name; overridden by PATRONI_NAME for each container.
+# имя узла; ОБЯЗАТЕЛЬНО уникальное
 name: patroni-1
-
-log:
-  level: INFO
 
 restapi:
   listen: 0.0.0.0:8008
-  # Address visible to the other nodes; overridden per container.
-  connect_address: patroni-1:8008
-
-# etcd 3.x (Raft-based DCS, v3 API).
-etcd3:
-  hosts: etcd-1:2379,etcd-2:2379,etcd-3:2379
+  connect_address: patroni1:8008 # адрес, доступный ДРУГИМ узлам (имя контейнера)
+etcd3: # для etcd 3.x используется секция etcd3 (протокол v3)
+  hosts: etcd1:2379,etcd2:2379,etcd3:2379
   protocol: http
-
-bootstrap:
-  # These settings are written to DCS once, when the cluster is created.
-  # Change them later with: patronictl edit-config
-  dcs:
+log:
+  level: INFO
+restapi:
+  listen: 0.0.0.0:8008
+  connect_address: patroni-1:8008
+bootstrap: # работает только при создании нового кластера
+  dcs: # эта часть хранится в DCS и является общей для кластера
     ttl: 20
     loop_wait: 5
     retry_timeout: 10
-    maximum_lag_on_failover: 1048576
-    synchronous_mode: false
-    postgresql:
-      use_pg_rewind: true
-      use_slots: true
-      parameters:
-        wal_level: replica
-        hot_standby: "on"
-        max_wal_senders: 10
-        max_replication_slots: 10
-        wal_log_hints: "on"
-        password_encryption: scram-sha-256
-        unix_socket_directories: /tmp
-      pg_hba:
-        - host replication replicator 0.0.0.0/0 scram-sha-256
-        - host all all 0.0.0.0/0 scram-sha-256
+    maximum_lag_on_failover: 1048576 # байт; реплика с большим лагом не станет лидером
   initdb:
     - encoding: UTF8
-    - data-checksums
+    - data-checksums # контрольные суммы --- требование pg_rewind
     - locale: C
-
+  postgresql:
+    use_pg_rewind: true
+    pg_hba:
+    - host replication replicator 0.0.0.0/0 md5
+    - host all all 0.0.0.0/0 md5
 postgresql:
   listen: 0.0.0.0:5432
-  # Address visible to the other nodes; overridden per container.
-  connect_address: patroni-1:5432
-  data_dir: /home/postgres/data
-  # PostgreSQL 16 build from the portable pgserver distribution.
-  bin_dir: /opt/pgserver/pgserver/pginstall/bin
-  pgpass: /tmp/pgpass
+  connect_address: patroni1:5432
+  data_dir: /home/postgres/data # должен лежать на томе (volume)
   authentication:
     replication:
       username: replicator
@@ -70,11 +40,7 @@ postgresql:
     superuser:
       username: postgres
       password: postgres
-  parameters:
-    unix_socket_directories: /tmp
-
 tags:
-  clonefrom: true
-  nofailover: false
-  noloadbalance: false
-  nosync: false
+  clonefrom: true # репликам разрешено создаваться с этого узла
+member_slots_ttl: 40min
+thread_stack_size: 64kb

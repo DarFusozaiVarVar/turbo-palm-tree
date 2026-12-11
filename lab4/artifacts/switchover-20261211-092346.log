@@ -1,0 +1,26 @@
+
+[1;34m==> Demo output is also saved to /c/Users/Amega/Рабочий стол/TPT/turbo-palm-tree/lab4/artifacts/switchover-20261211-092346.log[0m
+[1;32m[OK][0m Cluster is ready: leader=patroni-3, running replicas=2
+
+[1;34m==> Current leader: patroni-3; switchover candidate: patroni-1[0m
+
+[1;34m==> Writing a marker row before the switchover: before-switchover-1796970231[0m
+[1;32m[OK][0m Marker is present on a replica
+
+[1;34m==> Planned switchover: patronictl switchover --leader patroni-3 --candidate patroni-1 --force[0m
+Current cluster topology
++ Cluster: ha-demo (7716573439332409387) -----+----+-------------+-----+------------+-----+-----------------+
+| Member    | Host      | Role    | State     | TL | Receive LSN | Lag | Replay LSN | Lag | Tags            |
++-----------+-----------+---------+-----------+----+-------------+-----+------------+-----+-----------------+
+| patroni-1 | patroni-1 | Replica | streaming | 16 |   0/9001778 |   0 |  0/9001778 |   0 | clonefrom: true |
+| patroni-2 | patroni-2 | Replica | streaming | 16 |   0/9001778 |   0 |  0/9001778 |   0 | clonefrom: true |
+| patroni-3 | patroni-3 | Leader  | running   | 16 |             |     |            |     | clonefrom: true |
++-----------+-----------+---------+-----------+----+-------------+-----+------------+-----+-----------------+
+2026-12-11 06:23:54.86442 Successfully switched over to "patroni-1"
++ Cluster: ha-demo (7716573439332409387) ---+----+-------------+-----+------------+-----+-----------------+
+| Member    | Host      | Role    | State   | TL | Receive LSN | Lag | Replay LSN | Lag | Tags            |
++-----------+-----------+---------+---------+----+-------------+-----+------------+-----+-----------------+
+| patroni-1 | patroni-1 | Leader  | running | 16 |             |     |            |     | clonefrom: true |
+| patroni-2 | patroni-2 | Replica | running | 16 |   0/90018A0 |   0 |  0/90018A0 |   0 | clonefrom: true |
+| patroni-3 | patroni-3 | Replica | stopped |    |     unknown |     |    unknown |     | clonefrom: true |
++-----------+-----------+---------+---------+----+-------------+-----+------------+-----+-----------------+
