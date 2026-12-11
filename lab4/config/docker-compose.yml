@@ -187,8 +187,6 @@ services:
     env_file:
       - .env.secrets
     environment:
-      # Credentials of the Patroni bootstrap superuser.  They are kept here
-      # as lab defaults because .env.secrets may contain unrelated values.
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: postgres

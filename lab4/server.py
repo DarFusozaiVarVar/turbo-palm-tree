@@ -37,9 +37,6 @@ POSTGRES_USER = os.getenv("POSTGRES_USER", "postgres")
 POSTGRES_PASSWORD = os.getenv("POSTGRES_PASSWORD", "postgres")
 POSTGRES_DB = os.getenv("POSTGRES_DB", "postgres")
 
-# Writing always goes to the HAProxy "primary" listener, reading to the
-# "replicas" listener.  HAProxy decides which Patroni node is which by
-# querying /primary and /replica on the Patroni REST API.
 WRITE_HOST = os.getenv("POSTGRES_WRITE_HOST", "haproxy")
 WRITE_PORT = os.getenv("POSTGRES_WRITE_PORT", "5432")
 READ_HOST = os.getenv("POSTGRES_READ_HOST", "haproxy")
@@ -57,7 +54,6 @@ logging.basicConfig(
     handlers=[logging.StreamHandler(), logging.FileHandler(LOG_PATH)],
 )
 logger = logging.getLogger("lab4.app")
-
 
 def make_url(host: str, port: str) -> str:
     return (
@@ -128,7 +124,6 @@ CREATE TABLE IF NOT EXISTS lab4_users (
 );
 """
 
-
 async def init_schema(max_attempts: int = 90, delay: float = 2.0) -> bool:
     """Create the demo table on the primary; changes replicate to replicas."""
     for attempt in range(1, max_attempts + 1):
@@ -161,8 +156,6 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(
-    title="Lab 4 - PostgreSQL HA with Patroni",
-    description="Writes go to the Patroni primary, reads go to a streaming replica.",
     lifespan=lifespan,
 )
 
@@ -180,10 +173,6 @@ def serialize_user(user: User) -> dict:
         "created_at": user.created_at.isoformat() if user.created_at else None,
     }
 
-
-# ---------------------------------------------------------------------------
-# UI
-# ---------------------------------------------------------------------------
 
 
 @app.get("/", response_class=HTMLResponse)

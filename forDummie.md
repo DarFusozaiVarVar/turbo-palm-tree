@@ -38,3 +38,7 @@ poetry run python -m grpc_tools.protoc "-Igrpc/custom/path=$((Get-Location).Path
 docker compose kill etcd-1
 or 
 docker compose down etcd-1
+
+# etcdctl how to see leader through member list
+etcdctl member list -w table
+etcdctl endpoint status --cluster -w table
