@@ -1,0 +1,91 @@
+
+[1;34m==> Demo output is also saved to /c/Users/Amega/Рабочий стол/TPT/turbo-palm-tree/lab4/artifacts/failover-20261211-145941.log[0m
+[1;32m[OK][0m Cluster is ready: leader=patroni-3, running replicas=2
+
+[1;34m==> Current leader: patroni-3; replica candidate: patroni-1[0m
+
+[1;34m==> Writing a marker row before the failure: before-failover-1796990400[0m
+[1;32m[OK][0m Marker is present on a replica before the failure
+
+[1;34m==> Simulating a hard leader failure: docker compose kill patroni-3[0m
+[1;32m[OK][0m Docker restart policy temporarily disabled for patroni-3
+ Container lab4-ha-patroni-3-1 Killing 
+ Container lab4-ha-patroni-3-1 Killed 
+[1;32m[OK][0m New leader: patroni-1 (Patroni elected it in 29.56s)
+[1;32m[OK][0m Write capability restored in 31.33s (probe row: probe-1796990434-31232)
+
+[1;34m==> Verifying data written before the failure[0m
+[1;32m[OK][0m Data 'before-failover-1796990400' written before the failure is still readable
+
+[1;34m==> Starting the failed node again: docker compose start patroni-3[0m
+ Container lab4-ha-etcd-3-1 Waiting 
+ Container lab4-ha-etcd-1-1 Waiting 
+ Container lab4-ha-etcd-2-1 Waiting 
+ Container lab4-ha-etcd-3-1 Healthy 
+ Container lab4-ha-etcd-1-1 Healthy 
+ Container lab4-ha-etcd-2-1 Healthy 
+ Container lab4-ha-patroni-3-1 Starting 
+ Container lab4-ha-patroni-3-1 Started 
+[1;32m[OK][0m Docker restart policy restored for patroni-3
+Replica/streaming[1;32m[OK][0m Node patroni-3 is back as a replica and streaming
+
+[1;34m==> Patroni log of the returned node (rejoin / rewind / running)[0m
+patroni-3-1  | 2026-12-11 12:01:17,850 INFO: running pg_rewind from patroni-1 in progress
+patroni-3-1  | 2026-12-11 12:01:18,796 INFO: Lock owner: patroni-1; I am patroni-3
+patroni-3-1  | 2026-12-11 12:01:18,843 INFO: running pg_rewind from patroni-1 in progress
+patroni-3-1  | 2026-12-11 12:01:19,795 INFO: Lock owner: patroni-1; I am patroni-3
+patroni-3-1  | 2026-12-11 12:01:19,906 INFO: running pg_rewind from patroni-1 in progress
+patroni-3-1  | 2026-12-11 12:01:20,796 INFO: Lock owner: patroni-1; I am patroni-3
+patroni-3-1  | 2026-12-11 12:01:20,846 INFO: running pg_rewind from patroni-1 in progress
+patroni-3-1  | 2026-12-11 12:01:21,922 INFO: Lock owner: patroni-1; I am patroni-3
+patroni-3-1  | 2026-12-11 12:01:21,974 INFO: running pg_rewind from patroni-1 in progress
+patroni-3-1  | 2026-12-11 12:01:22,796 INFO: Lock owner: patroni-1; I am patroni-3
+patroni-3-1  | 2026-12-11 12:01:22,862 INFO: running pg_rewind from patroni-1 in progress
+patroni-3-1  | 2026-12-11 12:01:23,796 INFO: Lock owner: patroni-1; I am patroni-3
+patroni-3-1  | 2026-12-11 12:01:23,856 INFO: running pg_rewind from patroni-1 in progress
+patroni-3-1  | 2026-12-11 12:01:24,797 INFO: Lock owner: patroni-1; I am patroni-3
+patroni-3-1  | 2026-12-11 12:01:24,855 INFO: running pg_rewind from patroni-1 in progress
+patroni-3-1  | 2026-12-11 12:01:25,801 INFO: Lock owner: patroni-1; I am patroni-3
+patroni-3-1  | 2026-12-11 12:01:25,847 INFO: running pg_rewind from patroni-1 in progress
+patroni-3-1  | 2026-12-11 12:01:26,806 INFO: Lock owner: patroni-1; I am patroni-3
+patroni-3-1  | 2026-12-11 12:01:26,857 INFO: running pg_rewind from patroni-1 in progress
+patroni-3-1  | 2026-12-11 12:01:27,796 INFO: Lock owner: patroni-1; I am patroni-3
+patroni-3-1  | 2026-12-11 12:01:27,843 INFO: running pg_rewind from patroni-1 in progress
+patroni-3-1  | 2026-12-11 12:01:28,223 INFO: pg_rewind exit code=0
+patroni-3-1  | 2026-12-11 12:01:28,229 INFO:  stderr=pg_rewind: servers diverged at WAL location 0/F001D60 on timeline 28
+patroni-3-1  | pg_rewind: rewinding from last common checkpoint at 0/F001070 on timeline 28
+patroni-3-1  | pg_rewind: Done!
+patroni-3-1  | 2026-12-11 12:01:28,266 WARNING: Postgresql is not running.
+patroni-3-1  | 2026-12-11 12:01:28,267 INFO: Lock owner: patroni-1; I am patroni-3
+patroni-3-1  |   wal_level setting: replica
+patroni-3-1  | 2026-12-11 12:01:28,304 INFO: Lock owner: patroni-1; I am patroni-3
+patroni-3-1  | 2026-12-11 12:01:29,242 INFO: Lock owner: patroni-1; I am patroni-3
+patroni-3-1  | 2026-12-11 12:01:30,243 INFO: Lock owner: patroni-1; I am patroni-3
+patroni-3-1  | 2026-12-11 12:01:31,296 INFO: Lock owner: patroni-1; I am patroni-3
+patroni-3-1  | 2026-12-11 12:01:32,243 INFO: Lock owner: patroni-1; I am patroni-3
+patroni-3-1  | 2026-12-11 12:01:33,242 INFO: Lock owner: patroni-1; I am patroni-3
+patroni-3-1  | 2026-12-11 12:01:34,249 INFO: Lock owner: patroni-1; I am patroni-3
+patroni-3-1  | 2026-12-11 12:01:34,992 INFO: Lock owner: patroni-1; I am patroni-3
+patroni-3-1  | 2026-12-11 12:01:35,278 INFO: Lock owner: patroni-1; I am patroni-3
+patroni-3-1  | 2026-12-11 12:01:35,712 INFO: no action. I am (patroni-3), a secondary, and following a leader (patroni-1)
+patroni-3-1  | 2026-12-11 12:01:36,845 INFO: no action. I am (patroni-3), a secondary, and following a leader (patroni-1)
+patroni-3-1  | 2026-12-11 12:01:37,847 INFO: no action. I am (patroni-3), a secondary, and following a leader (patroni-1)
+
+[1;34m==> Final cluster state[0m
++ Cluster: ha-demo (7716573439332409387) -----+----+-------------+-----+------------+-----+-----------------+
+| Member    | Host      | Role    | State     | TL | Receive LSN | Lag | Replay LSN | Lag | Tags            |
++-----------+-----------+---------+-----------+----+-------------+-----+------------+-----+-----------------+
+| patroni-1 | patroni-1 | Leader  | running   | 29 |             |     |            |     | clonefrom: true |
+| patroni-2 | patroni-2 | Replica | streaming | 29 |   0/F003360 |   0 |  0/F003360 |   0 | clonefrom: true |
+| patroni-3 | patroni-3 | Replica | streaming | 29 |   0/F003360 |   0 |  0/F003360 |   0 | clonefrom: true |
++-----------+-----------+---------+-----------+----+-------------+-----+------------+-----+-----------------+
+
+  RESULT (failover)
+  ----------------
+  old leader          : patroni-3
+  new leader          : patroni-1
+  election time       : 29.56s
+  write recovery time : 31.33s (measured from the kill)
+  pre-failure row     : before-failover-1796990400 (still readable)
+  log file            : see the path printed above
+

@@ -42,5 +42,3 @@ postgresql:
       password: postgres
 tags:
   clonefrom: true # репликам разрешено создаваться с этого узла
-member_slots_ttl: 40min
-thread_stack_size: 64kb

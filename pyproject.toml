@@ -21,7 +21,8 @@ dependencies = [
     "asyncpg (>=0.31.0,<0.32.0)",
     "grpcio (>=1.85.1,<2.0.0)",
     "grpcio-tools (>=1.85.1,<2.0.0)",
-    "patroni[etcd,psycopg3] (>=4.1.5,<5.0.0)"
+    "patroni[etcd,psycopg3] (>=4.1.5,<5.0.0)",
+    "confluent-kafka[json,schemaregistry] (>=2.16.2,<3.0.0)"
 ]
 
 
