@@ -20,6 +20,8 @@ BOOTSTRAP = os.environ.get(
 SOURCE_TOPIC = os.environ.get("SOURCE_TOPIC", "events")
 DLQ_TOPIC = os.environ.get("DLQ_TOPIC", "events.dlq")
 GROUP_ID = os.environ.get("GROUP_ID", "processor")
+BATCH_SIZE = max(1, int(os.environ.get("BATCH_SIZE", "100")))
+POLL_TIMEOUT = float(os.environ.get("POLL_TIMEOUT", "1.0"))
 
 DB_CONFIG = {
     "host": os.environ.get("POSTGRES_HOST", "processor"),
@@ -140,12 +142,42 @@ def to_dlq(msg, err: Exception):
         raise KafkaException(f"DLQ flush timed out, {remaining} message(s) pending")
 
 
+def parse_sensor_key(raw_key):
+    """Kafka key is the sensor id as UTF-8 text (see generator.py)."""
+    if raw_key is None:
+        raise PoisonPillError("Missing Kafka key")
+    try:
+        return int(raw_key.decode("utf-8"))
+    except (UnicodeDecodeError, ValueError) as exc:
+        raise PoisonPillError(f"Invalid Kafka key: {raw_key!r}") from exc
+
+
+def update_cumulative_sensor_info(cur, event: dict):
+    """Increment event count and running average for one sensor (by key)."""
+    cur.execute(
+        """
+        INSERT INTO sensor_cumulative (
+            sensor_id, measurement_amount, temperature_average, updated_at
+        )
+        VALUES (%s, 1, %s, NOW())
+        ON CONFLICT (sensor_id) DO UPDATE SET
+            measurement_amount = sensor_cumulative.measurement_amount + 1,
+            temperature_average = sensor_cumulative.temperature_average
+                + (EXCLUDED.temperature_average - sensor_cumulative.temperature_average)
+                  / (sensor_cumulative.measurement_amount + 1),
+            updated_at = NOW()
+        RETURNING measurement_amount, temperature_average
+        """,
+        (event["sensor_id"], event["temperature"]),
+    )
+    return cur.fetchone()
+
+
 def write_to_sink(event: dict, msg):
     try:
-        with psycopg.connect(**DB_CONFIG) as conn:
-            with conn.cursor() as cur:
-                cur.execute(
-                    """
+        with psycopg.connect(**DB_CONFIG) as conn, conn.cursor() as cur:
+            cur.execute(
+                """
                     INSERT INTO sensor_events (
                         sensor_id, event_time, temperature,
                         kafka_topic, kafka_partition, kafka_offset
@@ -153,45 +185,49 @@ def write_to_sink(event: dict, msg):
                     VALUES (%s, %s, %s, %s, %s, %s)
                     ON CONFLICT (kafka_topic, kafka_partition, kafka_offset)
                     DO NOTHING
+                    RETURNING id
                     """,
-                    (
-                        event["sensor_id"],
-                        event["time"],
-                        event["temperature"],
-                        msg.topic(),
-                        msg.partition(),
-                        msg.offset(),
-                    ),
-                )
+                (
+                    event["sensor_id"],
+                    event["time"],
+                    event["temperature"],
+                    msg.topic(),
+                    msg.partition(),
+                    msg.offset(),
+                ),
+            )
+            inserted = cur.fetchone()
+            if inserted is None:
+                # Redelivered Kafka record: event was already stored and counted.
+                return None
+            return update_cumulative_sensor_info(cur, event)
     except (psycopg.OperationalError, psycopg.InterfaceError) as exc:
         raise TransientError(f"Postgres unavailable: {exc}") from exc
     except psycopg.DataError as exc:
         raise PoisonPillError(f"Invalid data for sink: {exc}") from exc
 
 
-def commit(msg):
-    # фиксируем смещение СЛЕДУЮЩЕГО сообщения: msg.offset() + 1
-    try:
-        consumer.commit(
-            offsets=[TopicPartition(msg.topic(), msg.partition(), msg.offset() + 1)],
-            asynchronous=False,
-        )
-    except KafkaException as exc:
-        log.error("Commit failed for %s[%s]@%s: %s",
-                  msg.topic(), msg.partition(), msg.offset(), exc)
+def commit_offsets(offsets: dict):
+    """Commit next offsets for all partitions after a batch is processed."""
+    if not offsets:
+        return
+    topic_partitions = [
+        TopicPartition(topic, partition, next_offset)
+        for (topic, partition), next_offset in offsets.items()
+    ]
+    for attempt in range(3):
+        try:
+            consumer.commit(offsets=topic_partitions, asynchronous=False)
+            return
+        except KafkaException as exc:
+            log.error("Commit failed (attempt %d/3): %s", attempt + 1, exc)
+            if attempt < 2:
+                time.sleep(0.5 * (attempt + 1))
 
 
-def handle_sigterm(signum, frame):
-    raise KeyboardInterrupt
-
-
-signal.signal(signal.SIGTERM, handle_sigterm)
-
-consumer.subscribe([SOURCE_TOPIC])
-
-try:
-    while True:
-        msg = consumer.poll(1.0)
+def process_batch(messages):
+    offsets = {}
+    for msg in messages:
         if msg is None:
             continue
         if msg.error():
@@ -202,16 +238,28 @@ try:
 
         try:
             event = validate(msg.value())
+            key_sensor_id = parse_sensor_key(msg.key())
+            if key_sensor_id != event["sensor_id"]:
+                raise PoisonPillError(
+                    f"Kafka key sensor_id={key_sensor_id} does not match "
+                    f"payload sensor_id={event['sensor_id']}"
+                )
         except PoisonPillError as exc:
             log.warning("Poison message %s[%s]@%s -> DLQ: %s",
                         msg.topic(), msg.partition(), msg.offset(), exc)
             to_dlq(msg, exc)
-            commit(msg)
+            offsets[(msg.topic(), msg.partition())] = msg.offset() + 1
             continue
 
         for attempt in range(3):
             try:
-                write_to_sink(event, msg)
+                aggregate = write_to_sink(event, msg)
+                if aggregate is not None:
+                    count, average = aggregate
+                    log.info(
+                        "Sensor %s: events=%s, avg_temperature=%.2f",
+                        key_sensor_id, count, average,
+                    )
                 break
             except PoisonPillError as exc:
                 log.warning("Permanent sink error %s[%s]@%s -> DLQ: %s",
@@ -225,7 +273,28 @@ try:
                     to_dlq(msg, exc)
                 else:
                     time.sleep(0.1 * (2 ** attempt))
-        commit(msg)
+        offsets[(msg.topic(), msg.partition())] = msg.offset() + 1
+
+    commit_offsets(offsets)
+
+
+def handle_sigterm(signum, frame):
+    raise KeyboardInterrupt
+
+
+signal.signal(signal.SIGTERM, handle_sigterm)
+
+consumer.subscribe([SOURCE_TOPIC])
+
+try:
+    while True:
+        messages = consumer.consume(
+            num_messages=BATCH_SIZE,
+            timeout=POLL_TIMEOUT,
+        )
+        if not messages:
+            continue
+        process_batch(messages)
 except KeyboardInterrupt:
     log.info("Shutting down consumer")
 finally:
