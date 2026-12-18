@@ -1,0 +1,10 @@
+
+===== 2026-12-18 09:20:20 | command: consumer-stop  =====
+Artifact log: /c/Users/Amega/Рабочий стол/TPT/turbo-palm-tree/lab56/artifacts/20261218-092020_consumer-stop.log
+
+==> Stopping consumer (processor + watchdog)
+ Container processor-watchdog Stopping 
+ Container processor-watchdog Stopped 
+ Container processor Stopping 
+ Container processor Stopped 
+[OK] Consumer stopped — producer keeps publishing to topic events, DB aggregates stop changing

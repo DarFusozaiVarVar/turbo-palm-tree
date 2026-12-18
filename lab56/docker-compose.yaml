@@ -7,6 +7,32 @@ services:
       - "9308:9308"
     restart: unless-stopped
     depends_on: [kafka-1, kafka-2, kafka-3]
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus
+    restart: unless-stopped
+    volumes:
+      - ./config/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./config/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - prometheus_data:/prometheus
+    ports:
+      - "9090:9090"
+    depends_on: [kafka-exporter]
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    restart: unless-stopped
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - ./config/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./config/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana_data:/var/lib/grafana
+    ports:
+      - "3000:3000"
+    depends_on: [prometheus]
   schema-registry:
     image: confluentinc/cp-schema-registry:latest
     container_name: schema-registry
@@ -28,19 +54,26 @@ services:
     image: apache/kafka:4.4.0
     container_name: kafka-1
     restart: unless-stopped
+    ports:
+      - "29092:29092"
+    volumes:
+      - kafka1_data:/var/lib/kafka/data
     environment: &kafka-env
       KAFKA_NODE_ID: 1
       KAFKA_PROCESS_ROLES: broker,controller
-      KAFKA_LISTENERS: PLAINTEXT://:9092, CONTROLLER://:9083
-      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka-1:9092
+      KAFKA_LISTENERS: PLAINTEXT://:9092, PLAINTEXT_HOST://:29092, CONTROLLER://:9083
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka-1:9092, PLAINTEXT_HOST://localhost:29092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
       KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
       KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka-1:9083,2@kafka-2:9083,3@kafka-3:9083
-      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 3
       KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 3
       KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 2
       KAFKA_DEFAULT_REPLICATION_FACTOR: 3
       KAFKA_MIN_INSYNC_REPLICAS: 2
+      KAFKA_UNCLEAN_LEADER_ELECTION_ENABLE: "false"
       KAFKA_NUM_PARTITIONS: 3
       KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
       CLUSTER_ID: "5L6g3nShT-eMCtK--X86sw"
@@ -49,18 +82,28 @@ services:
     image: apache/kafka:4.4.0
     container_name: kafka-2
     restart: unless-stopped
+    ports:
+      - "39092:39092"
+    volumes:
+      - kafka2_data:/var/lib/kafka/data
     environment:
       <<: *kafka-env
       KAFKA_NODE_ID: 2
-      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka-2:9092
+      KAFKA_LISTENERS: PLAINTEXT://:9092, PLAINTEXT_HOST://:39092, CONTROLLER://:9083
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka-2:9092, PLAINTEXT_HOST://localhost:39092
   kafka-3:
     image: apache/kafka:4.4.0
     container_name: kafka-3
     restart: unless-stopped
+    ports:
+      - "49092:49092"
+    volumes:
+      - kafka3_data:/var/lib/kafka/data
     environment:
       <<: *kafka-env
       KAFKA_NODE_ID: 3
-      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka-3:9092
+      KAFKA_LISTENERS: PLAINTEXT://:9092, PLAINTEXT_HOST://:49092, CONTROLLER://:9083
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka-3:9092, PLAINTEXT_HOST://localhost:49092
   generator:
     build:
       context: ./generator
@@ -79,12 +122,13 @@ services:
     environment:
       SCHEMA_REGISTRY_URL: http://schema-registry:8081
       BOOTSTRAP_SERVERS: kafka-1:9092,kafka-2:9092,kafka-3:9092
-      GENERATOR_INTERVAL: "5"
-  consumer:
+      GENERATOR_INTERVAL: "0.2"
+      SUMMARY_INTERVAL: "2"
+  processor:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: consumer
+    container_name: processor
     restart: unless-stopped
     depends_on:
       kafka-1:
@@ -93,11 +137,11 @@ services:
         condition: service_started
       kafka-3:
         condition: service_started
-      processor:
+      postgres:
         condition: service_healthy
-    environment:
+    environment: &processor-env
       BOOTSTRAP_SERVERS: kafka-1:9092,kafka-2:9092,kafka-3:9092
-      POSTGRES_HOST: processor
+      POSTGRES_HOST: postgres
       POSTGRES_PORT: "5432"
       POSTGRES_DB: demo_db
       POSTGRES_USER: admin
@@ -105,6 +149,47 @@ services:
       SOURCE_TOPIC: events
       DLQ_TOPIC: events.dlq
       GROUP_ID: processor
+      BATCH_SIZE: "100"
+      POLL_TIMEOUT: "1.0"
+      MAX_RETRIES: "3"
+      RETRY_BASE_DELAY: "0.1"
+      STATS_INTERVAL: "5"
+      SESSION_TIMEOUT_MS: "6000"
+      HEARTBEAT_INTERVAL_MS: "2000"
+  processor-watchdog:
+    image: docker:27-cli
+    container_name: processor-watchdog
+    restart: unless-stopped
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    depends_on: [processor]
+    command:
+      - sh
+      - -c
+      - |
+        trap 'exit 0' TERM INT
+        while true; do
+          if ! docker ps --format '{{.Names}}' | grep -qx processor; then
+            docker start processor >/dev/null 2>&1 || true
+          fi
+          sleep 2 & wait $!
+        done
+  processor-extra:
+    image: lab56-processor
+    build:
+      context: .
+      dockerfile: Dockerfile
+    profiles: ["extra"]
+    depends_on:
+      kafka-1:
+        condition: service_started
+      kafka-2:
+        condition: service_started
+      kafka-3:
+        condition: service_started
+      postgres:
+        condition: service_healthy
+    environment: *processor-env
   poison:
     build:
       context: ./generator
@@ -120,9 +205,9 @@ services:
     environment:
       BOOTSTRAP_SERVERS: kafka-1:9092,kafka-2:9092,kafka-3:9092
     command: ["python", "poison.py"]
-  processor:
+  postgres:
     image: postgres:17-alpine
-    container_name: processor
+    container_name: postgres
     restart: unless-stopped
     volumes:
       - ./postgres_container/01-init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
@@ -142,3 +227,8 @@ services:
 
 volumes:
   db_data:
+  kafka1_data:
+  kafka2_data:
+  kafka3_data:
+  prometheus_data:
+  grafana_data:

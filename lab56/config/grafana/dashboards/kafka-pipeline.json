@@ -1,0 +1,71 @@
+{
+  "annotations": {
+    "list": []
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "id": 1,
+      "options": {
+        "legend": {
+          "calcs": ["lastNotNull", "max"],
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "targets": [
+        {
+          "expr": "kafka_consumergroup_lag_sum{consumergroup=\"processor\",topic=\"events\"}",
+          "legendFormat": "total lag ({{consumergroup}}/{{topic}})",
+          "refId": "A"
+        },
+        {
+          "expr": "kafka_consumergroup_lag{consumergroup=\"processor\",topic=\"events\"}",
+          "legendFormat": "partition {{partition}}",
+          "refId": "B"
+        }
+      ],
+      "title": "Consumer lag — group processor / topic events",
+      "type": "timeseries"
+    }
+  ],
+  "refresh": "5s",
+  "schemaVersion": 39,
+  "tags": ["kafka", "lab56"],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "browser",
+  "title": "Lab56 Kafka Pipeline",
+  "uid": "lab56-kafka-pipeline",
+  "version": 1
+}

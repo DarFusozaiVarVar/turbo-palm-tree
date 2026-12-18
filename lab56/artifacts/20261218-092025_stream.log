@@ -1,0 +1,39 @@
+
+===== 2026-12-18 09:20:25 | command: stream 5 =====
+Artifact log: /c/Users/Amega/Рабочий стол/TPT/turbo-palm-tree/lab56/artifacts/20261218-092025_stream.log
+
+==> Live message flow for 5s (Kafka offsets/lag vs PostgreSQL)
+time                events_end     +ev   db_rows   +rows    unique     dups   dlq   lag
+2026-12-18 09:20:28      92813      55     92610       0     92610      338     3   200
+2026-12-18 09:20:32      92878      65     92610       0     92610      338     3   265
+
+==> Latest events (PostgreSQL)
+          event_time           | sensor_id | temperature | sequence 
+-------------------------------+-----------+-------------+----------
+ 2026-12-18 06:20:20.290396+00 |         1 |          65 |      147
+ 2026-12-18 06:20:20.290349+00 |         0 |          71 |      146
+ 2026-12-18 06:20:20.290413+00 |         4 |          84 |      150
+ 2026-12-18 06:20:20.290408+00 |         3 |          55 |      149
+ 2026-12-18 06:20:20.290402+00 |         2 |          64 |      148
+(5 rows)
+
+
+==> Per-sensor aggregates
+ sensor_id | events | avg_temperature 
+-----------+--------+-----------------
+         0 |  18522 |           67.54
+         1 |  18522 |           67.60
+         2 |  18522 |           67.59
+         3 |  18522 |           67.43
+         4 |  18522 |           67.66
+(5 rows)
+
+
+==> Pipeline accounting
+         name          | value 
+-----------------------+-------
+ dlq_messages          |     3
+ duplicates_suppressed |   338
+ unique_processed      | 92610
+(3 rows)
+

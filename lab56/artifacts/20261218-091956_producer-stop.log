@@ -1,0 +1,12 @@
+
+===== 2026-12-18 09:19:56 | command: producer-stop  =====
+Artifact log: /c/Users/Amega/Рабочий стол/TPT/turbo-palm-tree/lab56/artifacts/20261218-091956_producer-stop.log
+
+==> Stopping producer (generator) gracefully
+ Container generator Stopping 
+ Container generator Stopped 
+generator  | Sent total=20020 delivered=20020 failed=0 last_sequence=20020
+generator  | Sent total=20070 delivered=20070 failed=0 last_sequence=20070
+generator  | Shutting down producer...
+generator  | Sent total=20115 delivered=20115 failed=0 last_sequence=20115
+[OK] Producer stopped

@@ -1,0 +1,17 @@
+
+===== 2026-12-18 09:10:51 | command: status status =====
+Artifact log: /c/Users/Amega/Рабочий стол/TPT/turbo-palm-tree/lab56/artifacts/20261218-091050_status.log
+
+==> Cluster status
+NAME                     IMAGE                                    COMMAND                  SERVICE              CREATED         STATUS                   PORTS
+generator                lab56-generator                          "python generator.py"    generator            9 minutes ago   Up 7 minutes             
+grafana                  grafana/grafana:latest                   "/run.sh"                grafana              9 minutes ago   Up 9 minutes             0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp
+kafka-1                  apache/kafka:4.4.0                       "/__cacert_entrypoin…"   kafka-1              9 minutes ago   Up 9 minutes             0.0.0.0:29092->29092/tcp, [::]:29092->29092/tcp
+kafka-2                  apache/kafka:4.4.0                       "/__cacert_entrypoin…"   kafka-2              9 minutes ago   Up 9 minutes             0.0.0.0:39092->39092/tcp, [::]:39092->39092/tcp
+kafka-3                  apache/kafka:4.4.0                       "/__cacert_entrypoin…"   kafka-3              9 minutes ago   Up 9 minutes             0.0.0.0:49092->49092/tcp, [::]:49092->49092/tcp
+lab56-kafka-exporter-1   danielqsj/kafka-exporter:latest          "/bin/kafka_exporter…"   kafka-exporter       9 minutes ago   Up 8 minutes             0.0.0.0:9308->9308/tcp, [::]:9308->9308/tcp
+postgres                 postgres:17-alpine                       "docker-entrypoint.s…"   postgres             9 minutes ago   Up 9 minutes (healthy)   0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp
+processor                lab56-processor                          "python consumer.py"     processor            9 minutes ago   Up 9 minutes             
+processor-watchdog       docker:27-cli                            "docker-entrypoint.s…"   processor-watchdog   9 minutes ago   Up 9 minutes             
+prometheus               prom/prometheus:latest                   "/bin/prometheus --c…"   prometheus           9 minutes ago   Up 9 minutes             0.0.0.0:9090->9090/tcp, [::]:9090->9090/tcp
+schema-registry          confluentinc/cp-schema-registry:latest   "/etc/confluent/dock…"   schema-registry      9 minutes ago   Up 9 minutes (healthy)   0.0.0.0:8081->8081/tcp, [::]:8081->8081/tcp

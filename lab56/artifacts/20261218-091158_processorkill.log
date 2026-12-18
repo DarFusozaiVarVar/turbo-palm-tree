@@ -1,0 +1,27 @@
+
+===== 2026-12-18 09:11:58 | command: processorkill  =====
+Artifact log: /c/Users/Amega/Рабочий стол/TPT/turbo-palm-tree/lab56/artifacts/20261218-091158_processorkill.log
+
+==> Killing processor (handler) container
+processor
+[OK] processor killed — watchdog restarts it; offsets are committed only after processing
+[OK] processor is running again (started at 2026-12-18T06:12:04.570899525Z)
+
+==> Pipeline accounting (PostgreSQL)
+         name          | value 
+-----------------------+-------
+ dlq_messages          |     3
+ duplicates_suppressed |   336
+ unique_processed      | 83251
+(3 rows)
+
+ total_rows | unique_event_ids | min_sequence | max_sequence 
+------------+------------------+--------------+--------------
+      83272 |            83272 |            1 |        18085
+(1 row)
+
+
+==> DLQ offsets
+events.dlq:0:0
+events.dlq:1:3
+events.dlq:2:0

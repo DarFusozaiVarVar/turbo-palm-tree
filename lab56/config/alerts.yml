@@ -1,0 +1,11 @@
+groups:
+  - name: kafka-pipeline
+    rules:
+      - alert: KafkaConsumerLagHigh
+        expr: kafka_consumergroup_lag_sum{consumergroup="processor",topic="events"} > 100
+        for: 15s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Consumer lag is high for group processor"
+          description: "Total lag for consumer group {{ $labels.consumergroup }} on topic {{ $labels.topic }} is {{ $value }} messages for more than 15s."

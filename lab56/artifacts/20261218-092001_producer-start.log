@@ -1,0 +1,18 @@
+
+===== 2026-12-18 09:20:01 | command: producer-start  =====
+Artifact log: /c/Users/Amega/Рабочий стол/TPT/turbo-palm-tree/lab56/artifacts/20261218-092001_producer-start.log
+
+==> Starting producer (generator) -> topic events
+ Container kafka-3 Running 
+ Container kafka-2 Running 
+ Container kafka-1 Running 
+ Container schema-registry Running 
+ Container schema-registry Waiting 
+ Container schema-registry Healthy 
+ Container generator Starting 
+ Container generator Started 
+generator  | Sent total=20020 delivered=20020 failed=0 last_sequence=20020
+generator  | Sent total=20070 delivered=20070 failed=0 last_sequence=20070
+generator  | Shutting down producer...
+generator  | Sent total=20115 delivered=20115 failed=0 last_sequence=20115
+[OK] Producer is running: 5 sensors every 0.2s

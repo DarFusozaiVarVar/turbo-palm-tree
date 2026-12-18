@@ -1,4 +1,3 @@
-"""Send an intentionally invalid event to the `events` topic (poison pill)."""
 import os
 
 from confluent_kafka import Producer
@@ -16,8 +15,6 @@ def delivery_report(err, msg):
     else:
         print(f'Poison message delivered to {msg.topic()} [{msg.partition()}]')
 
-
-# Violates the Sensor schema (negative sensor_id, bad time, out-of-range temperature)
 p.produce(
     topic='events',
     key=b'poison',

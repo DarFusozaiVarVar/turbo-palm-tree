@@ -1,0 +1,700 @@
+
+===== 2026-12-18 09:24:17 | command: logs processor =====
+Artifact log: /c/Users/Amega/Рабочий стол/TPT/turbo-palm-tree/lab56/artifacts/20261218-092417_logs.log
+processor  | %3|1797573721.095|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 27ms in state CONNECT)
+processor  | %3|1797573721.095|FAIL|rdkafka#producer-1| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 36ms in state CONNECT)
+processor  | %3|1797573721.585|FAIL|rdkafka#producer-1| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 29ms in state CONNECT)
+processor  | %3|1797573722.061|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573722.063|FAIL|rdkafka#producer-1| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 6ms in state CONNECT)
+processor  | 2026-12-18 06:02:02,070 INFO Stats: received=0 unique_processed=0 duplicates_suppressed=0 dlq=0 transient_retries=0
+processor  | %3|1797573722.111|FAIL|rdkafka#producer-1| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573722.123|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 9ms in state CONNECT)
+processor  | %3|1797573722.188|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573722.245|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 3ms in state CONNECT)
+processor  | %3|1797573722.304|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 12ms in state CONNECT)
+processor  | %3|1797573722.350|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 5ms in state CONNECT)
+processor  | %3|1797573722.399|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 3ms in state CONNECT)
+processor  | %3|1797573722.448|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573722.501|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573722.552|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573722.571|FAIL|rdkafka#producer-1| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 5ms in state CONNECT)
+processor  | %3|1797573722.603|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573722.654|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573722.708|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 3ms in state CONNECT)
+processor  | %3|1797573722.763|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 3ms in state CONNECT)
+processor  | %3|1797573722.811|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 2ms in state CONNECT)
+processor  | %3|1797573722.861|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573722.917|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 2ms in state CONNECT)
+processor  | %3|1797573722.967|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573723.022|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573723.058|FAIL|rdkafka#producer-1| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573723.077|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 5ms in state CONNECT)
+processor  | %3|1797573723.110|FAIL|rdkafka#producer-1| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573723.124|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573723.174|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573723.227|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 2ms in state CONNECT)
+processor  | %3|1797573723.278|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573723.328|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573723.382|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 3ms in state CONNECT)
+processor  | %3|1797573723.431|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573723.482|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573723.534|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573723.569|FAIL|rdkafka#producer-1| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573723.585|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573723.651|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573723.705|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 3ms in state CONNECT)
+processor  | %3|1797573723.754|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 2ms in state CONNECT)
+processor  | %3|1797573723.805|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573723.858|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573723.911|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573723.965|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573724.017|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573724.062|FAIL|rdkafka#producer-1| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 2ms in state CONNECT)
+processor  | %3|1797573724.068|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573724.122|FAIL|rdkafka#producer-1| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 11ms in state CONNECT)
+processor  | %3|1797573724.123|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 5ms in state CONNECT)
+processor  | %3|1797573724.175|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 5ms in state CONNECT)
+processor  | %3|1797573724.223|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573724.273|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573724.324|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573724.422|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 7ms in state CONNECT)
+processor  | %3|1797573724.468|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 2ms in state CONNECT)
+processor  | %3|1797573724.519|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573724.570|FAIL|rdkafka#producer-1| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573724.575|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 4ms in state CONNECT)
+processor  | %3|1797573724.624|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573724.675|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573724.738|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 4ms in state CONNECT)
+processor  | %3|1797573724.789|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573724.842|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573724.893|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573724.946|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 2ms in state CONNECT)
+processor  | %3|1797573724.995|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573725.048|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573725.065|FAIL|rdkafka#producer-1| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573725.098|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573725.120|FAIL|rdkafka#producer-1| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573725.162|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573725.214|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573725.268|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 2ms in state CONNECT)
+processor  | %3|1797573725.325|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573725.371|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573725.422|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573725.476|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573725.528|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 3ms in state CONNECT)
+processor  | %3|1797573725.577|FAIL|rdkafka#producer-1| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 5ms in state CONNECT)
+processor  | %3|1797573725.578|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573725.633|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573725.681|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573725.749|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 17ms in state CONNECT)
+processor  | %3|1797573725.787|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 3ms in state CONNECT)
+processor  | %3|1797573725.839|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 3ms in state CONNECT)
+processor  | %3|1797573725.892|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 3ms in state CONNECT)
+processor  | %3|1797573725.939|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573725.994|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 4ms in state CONNECT)
+processor  | %3|1797573726.045|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 4ms in state CONNECT)
+processor  | %3|1797573726.070|FAIL|rdkafka#producer-1| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573726.096|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 3ms in state CONNECT)
+processor  | %3|1797573726.133|FAIL|rdkafka#producer-1| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 13ms in state CONNECT)
+processor  | %3|1797573726.149|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573726.204|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 8ms in state CONNECT)
+processor  | %3|1797573726.253|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573726.317|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 13ms in state CONNECT)
+processor  | %3|1797573726.355|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573726.408|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573726.467|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573726.523|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 2ms in state CONNECT)
+processor  | %3|1797573726.575|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 2ms in state CONNECT)
+processor  | %3|1797573726.578|FAIL|rdkafka#producer-1| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573726.625|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 2ms in state CONNECT)
+processor  | %3|1797573726.682|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573726.736|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 2ms in state CONNECT)
+processor  | %3|1797573726.786|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573726.839|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 2ms in state CONNECT)
+processor  | %3|1797573726.889|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573726.943|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 2ms in state CONNECT)
+processor  | %3|1797573726.997|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 5ms in state CONNECT)
+processor  | %3|1797573727.046|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 2ms in state CONNECT)
+processor  | %3|1797573727.068|FAIL|rdkafka#producer-1| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 2ms in state CONNECT)
+processor  | 2026-12-18 06:02:07,076 INFO Stats: received=0 unique_processed=0 duplicates_suppressed=0 dlq=0 transient_retries=0
+processor  | %3|1797573727.097|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 2ms in state CONNECT)
+processor  | %3|1797573727.119|FAIL|rdkafka#producer-1| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573727.149|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573727.202|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573727.261|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 8ms in state CONNECT)
+processor  | %3|1797573727.306|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573727.358|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 2ms in state CONNECT)
+processor  | %3|1797573727.409|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 2ms in state CONNECT)
+processor  | %3|1797573727.460|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573727.515|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573727.567|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573727.578|FAIL|rdkafka#producer-1| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573727.623|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 3ms in state CONNECT)
+processor  | %3|1797573727.669|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 2ms in state CONNECT)
+processor  | %3|1797573727.721|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573727.779|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 2ms in state CONNECT)
+processor  | %3|1797573727.838|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 4ms in state CONNECT)
+processor  | %3|1797573727.890|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573727.939|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573727.991|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 2ms in state CONNECT)
+processor  | %3|1797573728.042|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573728.083|FAIL|rdkafka#producer-1| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573728.095|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 2ms in state CONNECT)
+processor  | %3|1797573728.139|FAIL|rdkafka#producer-1| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573728.150|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 5ms in state CONNECT)
+processor  | %3|1797573728.314|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573728.318|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573728.386|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 17ms in state CONNECT)
+processor  | %3|1797573728.438|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 13ms in state CONNECT)
+processor  | %3|1797573728.481|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 4ms in state CONNECT)
+processor  | %3|1797573728.530|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573728.582|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 2ms in state CONNECT)
+processor  | %3|1797573728.584|FAIL|rdkafka#producer-1| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573728.654|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 21ms in state CONNECT)
+processor  | %3|1797573728.685|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 2ms in state CONNECT)
+processor  | %3|1797573728.765|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 17ms in state CONNECT)
+processor  | %3|1797573728.790|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 2ms in state CONNECT)
+processor  | %3|1797573728.841|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573728.895|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 3ms in state CONNECT)
+processor  | %3|1797573729.046|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 0ms in state CONNECT, 1 identical error(s) suppressed)
+processor  | %3|1797573729.135|FAIL|rdkafka#producer-1| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 0ms in state CONNECT, 1 identical error(s) suppressed)
+processor  | %3|1797573729.207|FAIL|rdkafka#producer-1| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 125ms in state CONNECT)
+processor  | %3|1797573729.210|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 267ms in state CONNECT)
+processor  | %3|1797573729.214|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 220ms in state CONNECT)
+processor  | %3|1797573729.300|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 2ms in state CONNECT)
+processor  | %3|1797573729.317|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 14ms in state CONNECT)
+processor  | %3|1797573729.355|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573729.407|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573729.463|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 6ms in state CONNECT)
+processor  | %3|1797573729.510|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573729.561|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573729.584|FAIL|rdkafka#producer-1| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573729.647|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573729.715|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573729.782|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573729.833|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573729.885|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573729.937|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573729.987|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573730.039|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573730.086|FAIL|rdkafka#producer-1| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573730.090|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573730.137|FAIL|rdkafka#producer-1| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573730.142|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573730.192|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573730.244|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573730.295|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573730.346|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573730.424|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 15ms in state CONNECT)
+processor  | %3|1797573730.449|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573730.505|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 5ms in state CONNECT)
+processor  | %3|1797573730.552|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573730.587|FAIL|rdkafka#producer-1| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573730.606|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 3ms in state CONNECT)
+processor  | %3|1797573730.659|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 5ms in state CONNECT)
+processor  | %3|1797573730.708|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573730.758|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573730.812|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573730.864|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 2ms in state CONNECT)
+processor  | %3|1797573730.996|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573731.094|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 0ms in state CONNECT, 1 identical error(s) suppressed)
+processor  | %3|1797573731.100|FAIL|rdkafka#producer-1| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 4ms in state CONNECT)
+processor  | %3|1797573731.106|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 55ms in state CONNECT)
+processor  | %3|1797573731.198|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 41ms in state CONNECT)
+processor  | %3|1797573731.203|FAIL|rdkafka#producer-1| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 16ms in state CONNECT)
+processor  | %3|1797573731.247|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 27ms in state CONNECT)
+processor  | %3|1797573731.375|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 19ms in state CONNECT)
+processor  | %3|1797573731.409|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573731.465|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573731.516|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573731.572|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573731.657|FAIL|rdkafka#producer-1| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 3ms in state CONNECT)
+processor  | %3|1797573731.678|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 3ms in state CONNECT)
+processor  | %3|1797573731.762|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573731.814|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573731.866|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573731.917|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573731.969|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 2ms in state CONNECT)
+processor  | %3|1797573732.020|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573732.080|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 3ms in state CONNECT)
+processor  | %3|1797573732.097|FAIL|rdkafka#producer-1| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573732.140|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | 2026-12-18 06:02:12,096 INFO Stats: received=0 unique_processed=0 duplicates_suppressed=0 dlq=0 transient_retries=0
+processor  | %3|1797573732.199|FAIL|rdkafka#producer-1| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573732.216|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 3ms in state CONNECT)
+processor  | %3|1797573732.250|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573732.303|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573732.369|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573732.421|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 2ms in state CONNECT)
+processor  | %3|1797573732.472|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573732.523|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573732.575|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573732.615|FAIL|rdkafka#producer-1| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573732.626|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573732.678|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573732.730|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 2ms in state CONNECT)
+processor  | %3|1797573732.798|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573732.851|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573732.929|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 16ms in state CONNECT)
+processor  | %3|1797573732.968|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 2ms in state CONNECT)
+processor  | %3|1797573733.032|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573733.084|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573733.243|FAIL|rdkafka#producer-1| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 121ms in state CONNECT)
+processor  | %3|1797573733.247|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 109ms in state CONNECT)
+processor  | %3|1797573733.269|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 69ms in state CONNECT)
+processor  | %3|1797573733.269|FAIL|rdkafka#producer-1| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 95ms in state CONNECT)
+processor  | %3|1797573733.270|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573733.303|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573733.360|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573733.416|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573733.477|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573733.534|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 5ms in state CONNECT)
+processor  | %3|1797573733.582|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573733.623|FAIL|rdkafka#producer-1| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573733.633|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573733.684|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573733.739|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 4ms in state CONNECT)
+processor  | %3|1797573733.798|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 10ms in state CONNECT)
+processor  | %3|1797573733.840|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573733.910|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 19ms in state CONNECT)
+processor  | %3|1797573733.947|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 2ms in state CONNECT)
+processor  | %3|1797573734.004|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 9ms in state CONNECT)
+processor  | %3|1797573734.057|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 7ms in state CONNECT)
+processor  | %3|1797573734.119|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573734.125|FAIL|rdkafka#producer-1| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573734.159|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 5ms in state CONNECT)
+processor  | %3|1797573734.178|FAIL|rdkafka#producer-1| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 2ms in state CONNECT)
+processor  | %3|1797573734.224|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 6ms in state CONNECT)
+processor  | %3|1797573734.274|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 5ms in state CONNECT)
+processor  | %3|1797573734.322|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 2ms in state CONNECT)
+processor  | %3|1797573734.376|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573734.502|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573734.502|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573734.631|FAIL|rdkafka#producer-1| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 4ms in state CONNECT)
+processor  | %3|1797573735.084|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573735.130|FAIL|rdkafka#producer-1| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573735.135|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573735.177|FAIL|rdkafka#producer-1| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573735.233|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 17ms in state CONNECT)
+processor  | %3|1797573735.243|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573735.297|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 3ms in state CONNECT)
+processor  | %3|1797573735.376|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 30ms in state CONNECT)
+processor  | %3|1797573735.401|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573735.452|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573735.507|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573735.556|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573735.607|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573735.630|FAIL|rdkafka#producer-1| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573735.658|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573735.709|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573735.764|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 4ms in state CONNECT)
+processor  | %3|1797573735.812|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573735.864|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573735.915|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573735.967|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573736.019|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573736.073|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 3ms in state CONNECT)
+processor  | %3|1797573736.126|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 4ms in state CONNECT)
+processor  | %3|1797573736.131|FAIL|rdkafka#producer-1| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573736.181|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 7ms in state CONNECT)
+processor  | %3|1797573736.196|FAIL|rdkafka#producer-1| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 2ms in state CONNECT)
+processor  | %3|1797573736.227|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573736.293|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 8ms in state CONNECT)
+processor  | %3|1797573736.345|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 6ms in state CONNECT)
+processor  | %3|1797573736.403|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 10ms in state CONNECT)
+processor  | %3|1797573736.447|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 3ms in state CONNECT)
+processor  | %3|1797573736.504|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 5ms in state CONNECT)
+processor  | %3|1797573736.566|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 7ms in state CONNECT)
+processor  | %3|1797573736.612|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 3ms in state CONNECT)
+processor  | %3|1797573736.639|FAIL|rdkafka#producer-1| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 4ms in state CONNECT)
+processor  | %3|1797573736.660|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573736.714|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573736.766|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573736.817|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573736.871|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573736.920|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573736.971|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573737.023|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573737.074|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573737.125|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573737.145|FAIL|rdkafka#producer-1| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 11ms in state CONNECT)
+processor  | %3|1797573737.177|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573737.215|FAIL|rdkafka#producer-1| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 21ms in state CONNECT)
+processor  | 2026-12-18 06:02:17,224 INFO Stats: received=0 unique_processed=0 duplicates_suppressed=0 dlq=0 transient_retries=0
+processor  | %3|1797573737.230|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573737.281|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573737.333|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573737.386|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 2ms in state CONNECT)
+processor  | %3|1797573737.435|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573737.489|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 3ms in state CONNECT)
+processor  | %3|1797573737.538|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573737.592|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573737.637|FAIL|rdkafka#producer-1| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573737.643|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573737.694|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573737.746|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573737.797|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573737.848|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573737.899|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573737.951|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573738.020|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573738.072|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573738.123|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573738.135|FAIL|rdkafka#producer-1| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573738.174|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573738.214|FAIL|rdkafka#producer-1| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573738.225|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573738.276|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573738.328|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573738.379|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573738.440|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573738.482|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573738.533|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573738.586|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573738.636|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573738.637|FAIL|rdkafka#producer-1| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573738.687|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573738.759|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573738.809|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573738.861|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573738.913|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573738.963|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573739.016|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573739.083|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573739.135|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573739.136|FAIL|rdkafka#producer-1| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573739.186|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573739.209|FAIL|rdkafka#producer-1| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 21ms in state CONNECT)
+processor  | %3|1797573739.260|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 23ms in state CONNECT)
+processor  | %3|1797573739.291|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 2ms in state CONNECT)
+processor  | %3|1797573739.372|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573739.422|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573739.477|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 2ms in state CONNECT)
+processor  | %3|1797573739.526|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573739.579|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573739.630|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573739.655|FAIL|rdkafka#producer-1| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 3ms in state CONNECT)
+processor  | %3|1797573739.700|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 18ms in state CONNECT)
+processor  | %3|1797573739.740|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 6ms in state CONNECT)
+processor  | %3|1797573739.786|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573739.837|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573739.888|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573739.940|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573739.991|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573740.042|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573740.094|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573740.147|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 2ms in state CONNECT)
+processor  | %3|1797573740.150|FAIL|rdkafka#producer-1| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573740.199|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573740.202|FAIL|rdkafka#producer-1| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573740.263|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573740.315|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 2ms in state CONNECT)
+processor  | %3|1797573740.365|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573740.416|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573740.468|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573740.519|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573740.570|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573740.623|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 2ms in state CONNECT)
+processor  | %3|1797573740.661|FAIL|rdkafka#producer-1| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573740.701|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573740.764|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573740.824|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 8ms in state CONNECT)
+processor  | %3|1797573740.870|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 2ms in state CONNECT)
+processor  | %3|1797573740.920|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573740.971|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573741.024|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573741.074|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573741.126|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573741.151|FAIL|rdkafka#producer-1| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573741.178|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573741.206|FAIL|rdkafka#producer-1| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573741.241|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573741.294|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573741.344|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573741.398|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 2ms in state CONNECT)
+processor  | %3|1797573741.448|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573741.499|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573741.561|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 2ms in state CONNECT)
+processor  | %3|1797573741.607|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 2ms in state CONNECT)
+processor  | %3|1797573741.659|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573741.672|FAIL|rdkafka#producer-1| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573741.710|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573741.760|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 2ms in state CONNECT)
+processor  | %3|1797573741.812|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573741.865|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 2ms in state CONNECT)
+processor  | %3|1797573741.915|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573741.969|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 3ms in state CONNECT)
+processor  | %3|1797573742.022|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 5ms in state CONNECT)
+processor  | %3|1797573742.072|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 2ms in state CONNECT)
+processor  | %3|1797573742.123|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 2ms in state CONNECT)
+processor  | %3|1797573742.162|FAIL|rdkafka#producer-1| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 8ms in state CONNECT)
+processor  | %3|1797573742.174|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573742.222|FAIL|rdkafka#producer-1| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 20ms in state CONNECT)
+processor  | %3|1797573742.226|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | 2026-12-18 06:02:22,232 INFO Stats: received=0 unique_processed=0 duplicates_suppressed=0 dlq=0 transient_retries=0
+processor  | %3|1797573742.276|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573742.329|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573742.379|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573742.433|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 3ms in state CONNECT)
+processor  | %3|1797573742.483|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573742.534|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 0ms in state CONNECT)
+processor  | %3|1797573742.586|FAIL|rdkafka#consumer-2| [thrd:kafka-2:9092/bootstrap]: kafka-2:9092/bootstrap: Connect to ipv4#172.20.0.5:9092 failed: Connection refused (after 2ms in state CONNECT)
+processor  | %3|1797573742.637|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573742.689|FAIL|rdkafka#consumer-2| [thrd:kafka-1:9092/bootstrap]: kafka-1:9092/bootstrap: Connect to ipv4#172.20.0.2:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %3|1797573742.740|FAIL|rdkafka#consumer-2| [thrd:kafka-3:9092/bootstrap]: kafka-3:9092/bootstrap: Connect to ipv4#172.20.0.4:9092 failed: Connection refused (after 1ms in state CONNECT)
+processor  | %4|1797573743.177|GETPID|rdkafka#producer-1| [thrd:main]: Failed to acquire idempotence PID from broker kafka-2:9092/2: Broker: Coordinator load in progress: retrying
+processor  | 2026-12-18 06:02:27,356 INFO Stats: received=0 unique_processed=0 duplicates_suppressed=0 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:02:32,359 INFO Stats: received=0 unique_processed=0 duplicates_suppressed=0 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:02:37,376 INFO Stats: received=0 unique_processed=0 duplicates_suppressed=0 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:02:42,418 INFO Stats: received=17 unique_processed=0 duplicates_suppressed=17 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:02:47,676 INFO Stats: received=103 unique_processed=34 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:02:53,145 INFO Stats: received=115 unique_processed=46 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:02:58,925 INFO Stats: received=115 unique_processed=46 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:03:03,956 INFO Stats: received=115 unique_processed=46 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:03:09,312 INFO Stats: received=115 unique_processed=46 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:03:14,324 INFO Stats: received=115 unique_processed=46 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:03:19,353 INFO Stats: received=131 unique_processed=62 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:03:24,359 INFO Stats: received=206 unique_processed=137 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:03:29,403 INFO Stats: received=218 unique_processed=149 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:03:34,391 INFO Stats: received=385 unique_processed=316 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:03:39,396 INFO Stats: received=441 unique_processed=372 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:03:44,420 INFO Stats: received=514 unique_processed=445 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:03:49,462 INFO Stats: received=590 unique_processed=521 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:03:54,733 INFO Stats: received=686 unique_processed=617 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:03:59,735 INFO Stats: received=735 unique_processed=666 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:04:04,746 INFO Stats: received=828 unique_processed=759 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:04:09,793 INFO Stats: received=1076 unique_processed=1007 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:04:15,550 INFO Stats: received=1211 unique_processed=1142 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:04:20,761 INFO Stats: received=1326 unique_processed=1257 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:04:25,906 INFO Stats: received=1407 unique_processed=1338 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:04:31,122 INFO Stats: received=1424 unique_processed=1355 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:04:36,132 INFO Stats: received=1563 unique_processed=1494 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:04:41,145 INFO Stats: received=1673 unique_processed=1604 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:04:46,281 INFO Stats: received=1866 unique_processed=1797 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:04:51,843 INFO Stats: received=1916 unique_processed=1847 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:04:56,849 INFO Stats: received=2033 unique_processed=1964 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:05:01,848 INFO Stats: received=2073 unique_processed=2004 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:05:06,850 INFO Stats: received=2146 unique_processed=2077 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:05:11,860 INFO Stats: received=2281 unique_processed=2212 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:05:16,885 INFO Stats: received=2343 unique_processed=2274 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:05:22,103 INFO Stats: received=2576 unique_processed=2507 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:05:27,239 INFO Stats: received=2686 unique_processed=2617 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:05:32,242 INFO Stats: received=2763 unique_processed=2694 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:05:37,260 INFO Stats: received=2865 unique_processed=2796 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:05:42,263 INFO Stats: received=3026 unique_processed=2957 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:05:47,657 INFO Stats: received=3145 unique_processed=3076 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:05:52,673 INFO Stats: received=3215 unique_processed=3146 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:05:57,686 INFO Stats: received=3318 unique_processed=3249 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:06:02,872 INFO Stats: received=3352 unique_processed=3283 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:06:07,882 INFO Stats: received=3480 unique_processed=3411 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:06:12,931 INFO Stats: received=3544 unique_processed=3475 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:06:17,936 INFO Stats: received=3676 unique_processed=3607 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:06:22,937 INFO Stats: received=3849 unique_processed=3780 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:06:28,843 INFO Stats: received=3976 unique_processed=3907 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:06:33,989 INFO Stats: received=4016 unique_processed=3947 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:06:39,476 INFO Stats: received=4090 unique_processed=4021 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:06:44,478 INFO Stats: received=4175 unique_processed=4106 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:06:50,093 INFO Stats: received=4287 unique_processed=4218 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:06:55,775 INFO Stats: received=4411 unique_processed=4342 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:07:00,956 INFO Stats: received=4541 unique_processed=4472 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:07:06,006 INFO Stats: received=4627 unique_processed=4558 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:07:11,009 INFO Stats: received=4696 unique_processed=4627 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:07:16,024 INFO Stats: received=4848 unique_processed=4779 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:07:22,610 INFO Stats: received=4991 unique_processed=4922 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:07:28,407 INFO Stats: received=5116 unique_processed=5047 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:07:33,410 INFO Stats: received=5240 unique_processed=5171 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:07:38,419 INFO Stats: received=5374 unique_processed=5305 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:07:43,974 INFO Stats: received=5496 unique_processed=5427 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:07:49,919 INFO Stats: received=5636 unique_processed=5567 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:07:54,927 INFO Stats: received=5756 unique_processed=5687 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:08:00,773 INFO Stats: received=5896 unique_processed=5827 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:08:05,779 INFO Stats: received=5928 unique_processed=5859 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:08:10,785 INFO Stats: received=6098 unique_processed=6029 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:08:16,139 INFO Stats: received=6167 unique_processed=6098 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:08:21,151 INFO Stats: received=6305 unique_processed=6236 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:08:26,647 INFO Stats: received=6431 unique_processed=6362 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:08:32,542 INFO Stats: received=6571 unique_processed=6502 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:08:37,805 INFO Stats: received=6646 unique_processed=6577 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:08:42,810 INFO Stats: received=6792 unique_processed=6723 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:08:47,814 INFO Stats: received=6909 unique_processed=6840 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:08:53,771 INFO Stats: received=7051 unique_processed=6982 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:08:59,016 INFO Stats: received=7141 unique_processed=7072 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:09:04,024 INFO Stats: received=7289 unique_processed=7220 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:09:09,641 INFO Stats: received=7426 unique_processed=7357 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:09:15,575 INFO Stats: received=7566 unique_processed=7497 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:09:21,482 INFO Stats: received=7711 unique_processed=7642 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:09:26,884 INFO Stats: received=7818 unique_processed=7749 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:09:31,985 INFO Stats: received=7931 unique_processed=7862 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:09:36,989 INFO Stats: received=8060 unique_processed=7991 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:09:41,993 INFO Stats: received=8187 unique_processed=8118 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:09:47,013 INFO Stats: received=8317 unique_processed=8248 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:09:52,030 INFO Stats: received=8436 unique_processed=8367 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:09:57,056 INFO Stats: received=8559 unique_processed=8490 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:10:02,054 INFO Stats: received=8687 unique_processed=8618 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:10:07,056 INFO Stats: received=8793 unique_processed=8724 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:10:12,065 INFO Stats: received=8930 unique_processed=8861 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:10:17,124 INFO Stats: received=8972 unique_processed=8903 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:10:22,531 INFO Stats: received=9111 unique_processed=9042 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:10:27,579 INFO Stats: received=9241 unique_processed=9172 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:10:32,579 INFO Stats: received=9358 unique_processed=9289 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:10:38,310 INFO Stats: received=9416 unique_processed=9347 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:10:43,742 INFO Stats: received=9521 unique_processed=9452 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:10:48,759 INFO Stats: received=9604 unique_processed=9535 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:10:53,806 INFO Stats: received=9670 unique_processed=9601 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:10:58,814 INFO Stats: received=9747 unique_processed=9678 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:11:03,824 INFO Stats: received=9891 unique_processed=9822 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:11:08,849 INFO Stats: received=10002 unique_processed=9933 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:11:14,074 INFO Stats: received=10067 unique_processed=9998 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:11:19,111 INFO Stats: received=10114 unique_processed=10045 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:11:24,273 INFO Stats: received=10221 unique_processed=10152 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:11:29,281 INFO Stats: received=10344 unique_processed=10275 duplicates_suppressed=69 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:11:29,533 WARNING Poison message events[1]@49556 -> DLQ (attempts=1): Missing or invalid event_id
+processor  | 2026-12-18 06:11:34,287 INFO Stats: received=10480 unique_processed=10410 duplicates_suppressed=69 dlq=1 transient_retries=0
+processor  | 2026-12-18 06:11:39,751 INFO Stats: received=10573 unique_processed=10503 duplicates_suppressed=69 dlq=1 transient_retries=0
+processor  | 2026-12-18 06:11:44,752 INFO Stats: received=10630 unique_processed=10560 duplicates_suppressed=69 dlq=1 transient_retries=0
+processor  | 2026-12-18 06:11:50,360 INFO Stats: received=10782 unique_processed=10712 duplicates_suppressed=69 dlq=1 transient_retries=0
+processor  | 2026-12-18 06:11:55,811 INFO Stats: received=10922 unique_processed=10852 duplicates_suppressed=69 dlq=1 transient_retries=0
+processor  | 2026-12-18 06:12:01,415 INFO Stats: received=10957 unique_processed=10887 duplicates_suppressed=69 dlq=1 transient_retries=0
+processor  | 2026-12-18 06:12:07,183 INFO Stats: received=0 unique_processed=0 duplicates_suppressed=0 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:12:12,256 INFO Stats: received=14 unique_processed=11 duplicates_suppressed=3 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:12:17,267 INFO Stats: received=186 unique_processed=181 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:12:22,361 INFO Stats: received=241 unique_processed=236 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:12:27,367 INFO Stats: received=437 unique_processed=432 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:12:32,328 INFO Stats: received=521 unique_processed=516 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:12:37,335 INFO Stats: received=597 unique_processed=592 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | %6|1797574357.685|FAIL|rdkafka#producer-1| [thrd:kafka-1:9092/1]: kafka-1:9092/1: Disconnected: connection closed by peer: receive 0 after POLLIN (after 31056ms in state UP)
+processor  | 2026-12-18 06:12:42,346 INFO Stats: received=668 unique_processed=663 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:12:47,366 INFO Stats: received=795 unique_processed=790 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:12:52,417 INFO Stats: received=823 unique_processed=818 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:12:57,651 INFO Stats: received=924 unique_processed=919 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:13:02,873 INFO Stats: received=941 unique_processed=936 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:13:07,879 INFO Stats: received=1067 unique_processed=1062 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:13:12,880 INFO Stats: received=1201 unique_processed=1196 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:13:17,897 INFO Stats: received=1260 unique_processed=1255 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:13:22,898 INFO Stats: received=1359 unique_processed=1354 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:13:28,714 INFO Stats: received=1486 unique_processed=1481 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:13:33,886 INFO Stats: received=1569 unique_processed=1564 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:13:39,178 INFO Stats: received=1684 unique_processed=1679 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:13:44,910 INFO Stats: received=1806 unique_processed=1801 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:13:49,920 INFO Stats: received=1951 unique_processed=1946 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:13:54,935 INFO Stats: received=2063 unique_processed=2058 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:13:59,945 INFO Stats: received=2200 unique_processed=2195 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:14:04,986 INFO Stats: received=2242 unique_processed=2237 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:14:10,031 INFO Stats: received=2396 unique_processed=2391 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:14:15,037 INFO Stats: received=2537 unique_processed=2532 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:14:20,214 INFO Stats: received=2553 unique_processed=2548 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:14:25,575 INFO Stats: received=2656 unique_processed=2651 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:14:30,590 INFO Stats: received=2715 unique_processed=2710 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:14:35,636 INFO Stats: received=2816 unique_processed=2811 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:14:40,647 INFO Stats: received=2950 unique_processed=2945 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:14:45,910 INFO Stats: received=3016 unique_processed=3011 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:14:50,945 INFO Stats: received=3074 unique_processed=3069 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:14:55,971 INFO Stats: received=3178 unique_processed=3173 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:15:00,984 INFO Stats: received=3384 unique_processed=3379 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:15:06,768 INFO Stats: received=3486 unique_processed=3481 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:15:11,771 INFO Stats: received=3586 unique_processed=3581 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:15:16,772 INFO Stats: received=3683 unique_processed=3678 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:15:21,803 INFO Stats: received=3728 unique_processed=3723 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:15:27,783 INFO Stats: received=3856 unique_processed=3851 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:15:32,827 INFO Stats: received=3952 unique_processed=3947 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:15:37,870 INFO Stats: received=3976 unique_processed=3971 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:15:42,958 INFO Stats: received=4034 unique_processed=4029 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:15:48,091 INFO Stats: received=4156 unique_processed=4151 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:15:53,105 INFO Stats: received=4207 unique_processed=4202 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:15:58,105 INFO Stats: received=4296 unique_processed=4291 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:16:03,107 INFO Stats: received=4465 unique_processed=4460 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:16:08,447 INFO Stats: received=4536 unique_processed=4531 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:16:14,117 INFO Stats: received=4708 unique_processed=4703 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:16:20,045 INFO Stats: received=4856 unique_processed=4851 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:16:25,316 INFO Stats: received=4976 unique_processed=4971 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:16:31,307 INFO Stats: received=5126 unique_processed=5121 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:16:37,135 INFO Stats: received=5211 unique_processed=5206 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:16:42,135 INFO Stats: received=5283 unique_processed=5278 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:16:47,138 INFO Stats: received=5426 unique_processed=5421 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:16:52,317 INFO Stats: received=5596 unique_processed=5591 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:16:57,880 INFO Stats: received=5672 unique_processed=5667 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:17:02,887 INFO Stats: received=5702 unique_processed=5697 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:17:07,890 INFO Stats: received=5777 unique_processed=5772 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:17:12,972 INFO Stats: received=5867 unique_processed=5862 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:17:17,980 INFO Stats: received=5963 unique_processed=5958 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:17:22,996 INFO Stats: received=6069 unique_processed=6064 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:17:28,637 INFO Stats: received=6203 unique_processed=6198 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:17:33,843 INFO Stats: received=6258 unique_processed=6253 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:17:39,754 INFO Stats: received=6421 unique_processed=6416 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:17:44,960 INFO Stats: received=6470 unique_processed=6465 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:17:49,966 INFO Stats: received=6615 unique_processed=6610 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:17:55,860 INFO Stats: received=6646 unique_processed=6641 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:18:01,044 INFO Stats: received=6744 unique_processed=6739 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:18:06,057 INFO Stats: received=6819 unique_processed=6814 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:18:11,224 INFO Stats: received=6941 unique_processed=6936 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:18:16,232 INFO Stats: received=6998 unique_processed=6993 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:18:22,263 INFO Stats: received=7116 unique_processed=7111 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:18:27,459 INFO Stats: received=7231 unique_processed=7226 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:18:32,471 INFO Stats: received=7382 unique_processed=7377 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:18:37,723 INFO Stats: received=7444 unique_processed=7439 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:18:42,723 INFO Stats: received=7596 unique_processed=7591 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:18:47,996 INFO Stats: received=7646 unique_processed=7641 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:18:53,140 INFO Stats: received=7756 unique_processed=7751 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:18:58,643 INFO Stats: received=7836 unique_processed=7831 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:19:03,648 INFO Stats: received=7969 unique_processed=7964 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:19:08,663 INFO Stats: received=8092 unique_processed=8087 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:19:13,670 INFO Stats: received=8209 unique_processed=8204 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:19:19,345 INFO Stats: received=8346 unique_processed=8341 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:19:24,551 INFO Stats: received=8452 unique_processed=8447 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:19:29,555 INFO Stats: received=8520 unique_processed=8515 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:19:34,570 INFO Stats: received=8654 unique_processed=8649 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:19:39,893 INFO Stats: received=8786 unique_processed=8781 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:19:44,911 INFO Stats: received=8828 unique_processed=8823 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:19:50,012 INFO Stats: received=9006 unique_processed=9001 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:19:55,080 INFO Stats: received=9111 unique_processed=9106 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:20:00,085 INFO Stats: received=9229 unique_processed=9224 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:20:05,794 INFO Stats: received=9275 unique_processed=9270 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:20:10,858 INFO Stats: received=9275 unique_processed=9270 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:20:16,244 INFO Stats: received=9296 unique_processed=9291 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:20:21,328 INFO Stats: received=9345 unique_processed=9340 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:20:24,724 INFO Shutting down processor
+processor  | 2026-12-18 06:20:24,724 INFO Stats: received=9425 unique_processed=9420 duplicates_suppressed=5 dlq=0 transient_retries=0
+processor  | %4|1797574848.487|GETPID|rdkafka#producer-1| [thrd:main]: Failed to acquire idempotence PID from broker kafka-1:9092/1: Broker: Coordinator load in progress: retrying
+processor  | 2026-12-18 06:20:48,524 INFO Stats: received=1 unique_processed=1 duplicates_suppressed=0 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:20:53,581 INFO Stats: received=241 unique_processed=241 duplicates_suppressed=0 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:20:58,628 INFO Stats: received=334 unique_processed=334 duplicates_suppressed=0 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:21:03,685 INFO Stats: received=513 unique_processed=513 duplicates_suppressed=0 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:21:08,686 INFO Stats: received=790 unique_processed=790 duplicates_suppressed=0 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:21:13,691 INFO Stats: received=1053 unique_processed=1053 duplicates_suppressed=0 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:21:18,878 INFO Stats: received=1129 unique_processed=1129 duplicates_suppressed=0 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:21:24,679 INFO Stats: received=1226 unique_processed=1226 duplicates_suppressed=0 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:21:29,679 INFO Stats: received=1308 unique_processed=1308 duplicates_suppressed=0 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:21:34,765 INFO Stats: received=1383 unique_processed=1383 duplicates_suppressed=0 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:21:35,873 INFO Shutting down processor
+processor  | 2026-12-18 06:21:35,876 INFO Stats: received=1400 unique_processed=1399 duplicates_suppressed=0 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:21:39,497 INFO Stats: received=1 unique_processed=0 duplicates_suppressed=1 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:21:44,945 INFO Stats: received=218 unique_processed=168 duplicates_suppressed=50 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:21:49,951 INFO Stats: received=258 unique_processed=208 duplicates_suppressed=50 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:21:54,990 INFO Stats: received=428 unique_processed=378 duplicates_suppressed=50 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:22:00,293 INFO Stats: received=506 unique_processed=456 duplicates_suppressed=50 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:22:06,399 INFO Stats: received=651 unique_processed=601 duplicates_suppressed=50 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:22:11,612 INFO Stats: received=711 unique_processed=661 duplicates_suppressed=50 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:22:16,638 INFO Stats: received=815 unique_processed=765 duplicates_suppressed=50 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:22:21,641 INFO Stats: received=877 unique_processed=827 duplicates_suppressed=50 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:22:27,453 INFO Stats: received=981 unique_processed=931 duplicates_suppressed=50 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:22:32,458 INFO Stats: received=1115 unique_processed=1065 duplicates_suppressed=50 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:22:37,897 INFO Stats: received=1231 unique_processed=1181 duplicates_suppressed=50 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:22:43,916 INFO Stats: received=1331 unique_processed=1281 duplicates_suppressed=50 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:22:48,927 INFO Stats: received=1412 unique_processed=1362 duplicates_suppressed=50 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:22:54,554 INFO Stats: received=1514 unique_processed=1464 duplicates_suppressed=50 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:23:00,004 INFO Stats: received=1542 unique_processed=1492 duplicates_suppressed=50 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:23:05,008 INFO Stats: received=1594 unique_processed=1544 duplicates_suppressed=50 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:23:11,291 INFO Stats: received=1624 unique_processed=1574 duplicates_suppressed=50 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:23:16,401 INFO Stats: received=1678 unique_processed=1628 duplicates_suppressed=50 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:23:22,058 INFO Stats: received=1732 unique_processed=1682 duplicates_suppressed=50 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:23:27,826 INFO Stats: received=1788 unique_processed=1738 duplicates_suppressed=50 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:23:33,064 INFO Stats: received=1821 unique_processed=1771 duplicates_suppressed=50 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:23:38,547 INFO Stats: received=1903 unique_processed=1853 duplicates_suppressed=50 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:23:43,548 INFO Stats: received=2035 unique_processed=1985 duplicates_suppressed=50 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:23:49,569 INFO Stats: received=2110 unique_processed=2060 duplicates_suppressed=50 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:23:54,577 INFO Stats: received=2205 unique_processed=2155 duplicates_suppressed=50 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:23:59,720 INFO Stats: received=2363 unique_processed=2313 duplicates_suppressed=50 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:24:04,723 INFO Stats: received=2511 unique_processed=2461 duplicates_suppressed=50 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:24:09,732 INFO Stats: received=2607 unique_processed=2557 duplicates_suppressed=50 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:24:15,303 INFO Stats: received=2733 unique_processed=2683 duplicates_suppressed=50 dlq=0 transient_retries=0
+processor  | 2026-12-18 06:24:20,305 INFO Stats: received=2845 unique_processed=2795 duplicates_suppressed=50 dlq=0 transient_retries=0

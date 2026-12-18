@@ -1,0 +1,28 @@
+
+===== 2026-12-18 09:23:28 | command: consumer-extra-stop  =====
+Artifact log: /c/Users/Amega/Рабочий стол/TPT/turbo-palm-tree/lab56/artifacts/20261218-092327_consumer-extra-stop.log
+
+==> Stopping additional consumer instance(s)
+ Container lab56-processor-extra-1 Stopping 
+ Container lab56-processor-extra-1 Stopped 
+Going to remove lab56-processor-extra-1
+ Container lab56-processor-extra-1 Removing 
+ Container lab56-processor-extra-1 Removed 
+
+==> Consumer group 'processor' — state
+
+GROUP           COORDINATOR (ID)          ASSIGNMENT-STRATEGY  STATE                #MEMBERS
+processor       kafka-3:9092  (3)         range                Stable               1
+
+==> Consumer group 'processor' — members
+
+GROUP           CONSUMER-ID                                  HOST            CLIENT-ID       #PARTITIONS     CURRENT-EPOCH   CURRENT-ASSIGNMENT   TARGET-EPOCH    TARGET-ASSIGNMENT   
+processor       rdkafka-87b5a96f-43bc-4a29-8a78-d098178707fc /172.20.0.9     rdkafka         3               -               events:0,1,2         -               -                   
+
+==> Consumer group 'processor' — offsets & lag
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+processor       events          0          -               0               -               rdkafka-87b5a96f-43bc-4a29-8a78-d098178707fc /172.20.0.9     rdkafka
+processor       events          1          57924           57999           75              rdkafka-87b5a96f-43bc-4a29-8a78-d098178707fc /172.20.0.9     rdkafka
+processor       events          2          38616           38664           48              rdkafka-87b5a96f-43bc-4a29-8a78-d098178707fc /172.20.0.9     rdkafka
+[OK] Additional consumer(s) removed — group 'processor' is back to the base consumer(s)

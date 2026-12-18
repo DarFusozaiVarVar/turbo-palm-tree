@@ -1,0 +1,30 @@
+
+===== 2026-12-18 09:20:43 | command: consumer-start  =====
+Artifact log: /c/Users/Amega/Рабочий стол/TPT/turbo-palm-tree/lab56/artifacts/20261218-092043_consumer-start.log
+
+==> Starting consumer (processor, group processor)
+ Container processor Starting 
+ Container processor Started 
+ Container processor-watchdog Starting 
+ Container processor-watchdog Started 
+
+==> Waiting for processor to become healthy...
+[OK] processor is running
+
+==> Consumer group 'processor' — state
+
+GROUP           COORDINATOR (ID)          ASSIGNMENT-STRATEGY  STATE                #MEMBERS
+processor       kafka-3:9092  (3)         range                Stable               1
+
+==> Consumer group 'processor' — members
+
+GROUP           CONSUMER-ID                                  HOST            CLIENT-ID       #PARTITIONS     CURRENT-EPOCH   CURRENT-ASSIGNMENT   TARGET-EPOCH    TARGET-ASSIGNMENT   
+processor       rdkafka-95c66449-8139-472d-a7d1-b79205640cf8 /172.20.0.9     rdkafka         3               -               events:0,1,2         -               -                   
+
+==> Consumer group 'processor' — offsets & lag
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+processor       events          0          -               0               -               rdkafka-95c66449-8139-472d-a7d1-b79205640cf8 /172.20.0.9     rdkafka
+processor       events          1          55929           56139           210             rdkafka-95c66449-8139-472d-a7d1-b79205640cf8 /172.20.0.9     rdkafka
+processor       events          2          37284           37424           140             rdkafka-95c66449-8139-472d-a7d1-b79205640cf8 /172.20.0.9     rdkafka
+[OK] Consumer is running in group 'processor'
